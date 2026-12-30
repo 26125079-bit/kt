@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ tay Sinh viên Kế toán K26 – HCMUTE (Lộ trình 4 năm)</title>
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ute: {
+              navy: '#0B3C6F',
+              blue: '#1D6FD6',
+              amber: '#D97706',
+              emerald: '#059669',
+              indigo: '#4F46E5',
+              paper: '#F4F6FA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Tùy chỉnh thanh cuộn và hiển thị in ấn */
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: #F4F6FA;
+    }
+    .dark body {
+      background-color: #0F172A;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Tối ưu hóa bản in / xuất PDF sạch đẹp */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 11px !important;
+      }
+      .no-print,
+      aside,
+      nav.mobile-bottom-nav,
+      .toolbar-actions,
+      button,
+      .filter-bar {
+        display: none !important;
+      }
+      main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .print-show-all {
+        display: block !important;
+      }
+      .card-shadow {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+    }
+    /* Hiệu ứng chuyển tab nhẹ nhàng */
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-slate-800 dark:text-slate-100 transition-colors duration-200 min-h-screen">
+
+  <!-- Container Toast Notifications -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Sidebar điều hướng cho Desktop / Tablet -->
+  <aside class="hidden md:flex flex-col fixed inset-y-0 left-0 w-64 bg-[#0B3C6F] text-white shadow-xl z-30 no-print">
+    <!-- Logo & Tên sổ tay -->
+    <div class="p-5 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center font-extrabold text-lg text-amber-300 shadow-inner">
+          UTE
+        </div>
+        <div>
+          <h1 class="font-bold text-sm leading-tight tracking-wide">Sổ tay Kế toán K26</h1>
+          <p class="text-[11px] text-blue-200 mt-0.5">HCMUTE • Lộ trình 4 năm</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu 5 Tab chính -->
+    <nav class="flex-1 p-3 space-y-1.5 overflow-y-auto" id="desktop-nav">
+      <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+        <span>Tổng quan</span>
+      </button>
+      <button data-tab="roadmap" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        <span>Lộ trình 8 HK</span>
+      </button>
+      <button data-tab="teachers" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span>Thầy Cô &amp; Danh Bạ</span>
+        <span id="sidebar-teacher-badge" class="ml-auto text-[11px] bg-white/15 px-2 py-0.5 rounded-full">0</span>
+      </button>
+      <button data-tab="master" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+        <span>Thạc sĩ &amp; NCKH</span>
+      </button>
+      <button data-tab="notes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>Lưu ý &amp; Cài đặt</span>
+      </button>
+    </nav>
+
+    <!-- Thông tin nhanh sinh viên ở đáy sidebar -->
+    <div class="p-4 border-t border-white/10 bg-black/15">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="min-w-0">
+          <p id="sidebar-student-name" class="text-xs font-bold truncate">Mạc Hồ Thiện Nhân</p>
+          <p class="text-[11px] text-blue-200 truncate">Kế toán • 7340301</p>
+        </div>
+        <button id="theme-toggle-desktop" title="Đổi giao diện Sáng / Tối" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+      <div class="w-full bg-white/15 rounded-full h-1.5 overflow-hidden">
+        <div id="sidebar-progress-bar" class="bg-emerald-400 h-1.5 rounded-full transition-all duration-300" style="width: 18%"></div>
+      </div>
+      <p id="sidebar-progress-text" class="text-[10px] text-blue-200 mt-1.5">24 / 132 tín chỉ (18.2%)</p>
+    </div>
+  </aside>
+
+  <!-- Header cho Mobile -->
+  <header class="md:hidden sticky top-0 z-30 bg-[#0B3C6F] text-white px-4 py-3 flex items-center justify-between shadow-md no-print">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center font-extrabold text-xs text-amber-300">UTE</div>
+      <div>
+        <h1 class="text-sm font-bold leading-tight">Sổ tay Kế toán K26</h1>
+        <p id="mobile-header-subtitle" class="text-[10px] text-blue-200">24 / 132 TC • 18.2%</p>
+      </div>
+    </div>
+    <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition text-sm">
+      <span class="theme-icon">🌙</span>
+    </button>
+  </header>
+
+  <!-- Khu vực nội dung chính -->
+  <main class="md:ml-64 pb-24 md:pb-10 px-4 sm:px-6 lg:px-8 pt-5 max-w-6xl mx-auto">
+
+    <!-- ==================== TAB 1: TỔNG QUAN (DASHBOARD) ==================== -->
+    <section id="tab-dashboard" class="tab-panel fade-in space-y-5">
+      <!-- Banner thông tin sinh viên -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
+              <span>🎓</span> <span id="profile-cohort">K26 (2026–2030) • Chuẩn 4 năm</span>
+            </div>
+            <h2 id="profile-name" class="text-xl sm:text-2xl font-extrabold text-[#0B3C6F] dark:text-white">Mạc Hồ Thiện Nhân</h2>
+            <p id="profile-school" class="text-sm text-slate-600 dark:text-slate-300">Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCMUTE) – Khoa Kinh tế</p>
+            <p id="profile-meta" class="text-xs text-slate-500 dark:text-slate-400">Ngành Kế toán (7340301) • Căn cứ: QĐ 3114/QĐ-ĐHCNKT ngày 18/8/2026 • Đã đạt IELTS 5.5 (quy đổi 8 TC)</p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button onclick="openProfileModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-100 transition flex items-center gap-1.5">
+              <span>✏️</span> Sửa thông tin
+            </button>
+            <button onclick="switchTab('roadmap', 'HK2')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1D6FD6] hover:bg-[#0B3C6F] text-white transition shadow-sm flex items-center gap-1.5">
+              <span>🚀</span> Chuẩn bị ĐK HK2
+            </button>
+          </div>
+        </div>
+
+        <!-- Thanh tiến độ lớn 132 TC -->
+        <div class="mt-5 pt-5 border-t border-slate-100 dark:border-slate-700">
+          <div class="flex flex-wrap items-end justify-between gap-2 mb-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tiến độ tích lũy CTĐT</span>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="dash-credits-done" class="text-2xl sm:text-3xl font-extrabold text-[#0B3C6F] dark:text-blue-400">24</span>
+                <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">/ <span id="dash-credits-total">132</span> tín chỉ</span>
+              </div>
+            </div>
+            <span id="dash-credits-percent" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">18.2%</span>
+          </div>
+          <div class="w-full h-3.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="dash-progress-bar" class="h-full bg-gradient-to-r from-[#0B3C6F] via-[#1D6FD6] to-emerald-500 rounded-full transition-all duration-500" style="width: 18.2%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thẻ chỉ số nhanh -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">TC còn lại</p>
+          <p id="stat-remaining" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">108</p>
+          <p class="text-[11px] text-slate-400 mt-1">Mục tiêu: tốt nghiệp 2030</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">GPA (Thang 4 / Thang 10)</p>
+          <p id="stat-gpa" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">-- / --</p>
+          <p id="stat-standing" class="text-[11px] text-slate-400 mt-1">Nhập điểm để tự tính</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Mục tiêu GPA</p>
+          <p id="stat-target-gpa" class="text-2xl font-extrabold text-[#1D6FD6] dark:text-blue-400 mt-1">3.20</p>
+          <p class="text-[11px] text-slate-400 mt-1">Chuẩn tốt nghiệp Khá–Giỏi</p>
+        </div>
+        <div onclick="switchTab('teachers')" class="cursor-pointer bg-white dark:bg-slate-800 hover:border-blue-400 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow transition">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Thầy Cô &amp; Gắn môn</p>
+          <p id="stat-teachers" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">0 / 0</p>
+          <p id="stat-teachers-sub" class="text-[11px] text-slate-400 mt-1">Bấm để quản lý danh bạ</p>
+        </div>
+      </div>
+
+      <!-- Gợi ý bước tiếp theo -->
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl">📌</span>
+          <div>
+            <h3 class="font-bold text-sm text-amber-900 dark:text-amber-300">Bước tiếp theo: Chuẩn bị đăng ký HK2 (T2–T6/2027)</h3>
+            <p class="text-xs text-amber-800 dark:text-amber-200/80 mt-0.5">Tổng <strong>18 TC CTĐT</strong> + <strong>1 TC GDTC 1 (PHED110130)</strong>. Ưu tiên đăng ký <em>Pháp luật đại cương (GELA236939)</em> ở Đợt 1 để mở khóa <em>Luật kinh tế</em>.</p>
+          </div>
+        </div>
+        <button onclick="switchTab('roadmap', 'HK2')" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition no-print">
+          Xem HK2 ngay →
+        </button>
+      </div>
+
+      <!-- 2 Cột: Tiến độ 8 HK & Khối kiến thức -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+          <h3 class="font-bold text-sm text-[#0B3C6F] dark:text-white mb-4 flex items-center gap-2">
+            <span>📅</span> Tiến độ theo 8 Học kỳ
+          </h3>
+          <div id="dash-semester-bars" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+          <h3 class="font-bold text-sm text-[#0B3C6F] dark:text-white mb-4 flex items-center gap-2">
+            <span>🧩</span> Tiến độ theo Khối kiến thức (132 TC)
+          </h3>
+          <div id="dash-block-bars" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Checklist học phần bắt buộc ngoài 132 TC -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="font-bold text-sm text-[#0B3C6F] dark:text-white flex items-center gap-2">
+            <span>✅</span> Checklist Học phần bắt buộc ngoài 132 TC
+          </h3>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Tick nhanh để đánh dấu hoàn thành</span>
+        </div>
+        <div id="dash-extra-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Tiện ích sao lưu / xuất file -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow no-print">
+        <h3 class="font-bold text-sm text-[#0B3C6F] dark:text-white mb-3">🛠️ Tiện ích Sao lưu &amp; Xuất file</h3>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="exportJSON()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0B3C6F] hover:bg-[#1D6FD6] text-white transition">💾 Sao lưu JSON</button>
+          <label class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-100 transition cursor-pointer">
+            📂 Nhập JSON
+            <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+          </label>
+          <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">📊 Xuất Excel (CSV)</button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">🖨️ In sổ tay / PDF</button>
+          <button onclick="confirmResetData()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 dark:bg-rose-900/30 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-300 transition ml-auto">↺ Khôi phục mặc định</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LỘ TRÌNH 8 HỌC KỲ ==================== -->
+    <section id="tab-roadmap" class="tab-panel hidden fade-in space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#0B3C6F] dark:text-white">Lộ trình 8 Học kỳ</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Chỉnh sửa trạng thái, điểm số, đổi môn tự chọn và gắn thầy/cô giảng dạy trực tiếp</p>
+        </div>
+        <button onclick="openCourseModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#1D6FD6] hover:bg-[#0B3C6F] text-white shadow-sm transition flex items-center justify-center gap-1.5 no-print">
+          <span>＋</span> Thêm môn học
+        </button>
+      </div>
+
+      <!-- Thanh chọn học kỳ dạng pill -->
+      <div id="semester-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 no-print"></div>
+
+      <!-- Thanh Tìm kiếm & Lọc -->
+      <div class="filter-bar bg-white dark:bg-slate-800 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row gap-2.5 no-print">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="course-search" type="text" placeholder="Tìm mã HP, tên môn, thầy/cô, tiên quyết..." oninput="renderRoadmap()" class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <select id="filter-status" onchange="renderRoadmap()" class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="completed">Hoàn thành</option>
+          <option value="exempted">Đã quy đổi (IELTS)</option>
+          <option value="in_progress">Đang học</option>
+          <option value="planned">Chuẩn bị ĐK</option>
+          <option value="not_started">Chưa học</option>
+          <option value="retake">Học lại</option>
+        </select>
+        <select id="filter-batch" onchange="renderRoadmap()" class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="all">Mọi đợt học</option>
+          <option value="Đợt 1">Đợt 1</option>
+          <option value="Đợt 2">Đợt 2</option>
+          <option value="Cả kỳ">Cả kỳ</option>
+          <option value="Đợt 1&2">Đợt 1&amp;2</option>
+          <option value="Quy đổi">Quy đổi</option>
+          <option value="Ngoài CTĐT">Ngoài CTĐT</option>
+        </select>
+        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer whitespace-nowrap select-none">
+          <input id="filter-no-teacher" type="checkbox" onchange="renderRoadmap()" class="rounded text-blue-600 focus:ring-blue-500" />
+          <span>Chưa có thầy/cô</span>
+        </label>
+      </div>
+
+      <!-- Danh sách các Học kỳ & Thẻ môn học -->
+      <div id="roadmap-content" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: THẦY CÔ & DANH BẠ ==================== -->
+    <section id="tab-teachers" class="tab-panel hidden fade-in space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#0B3C6F] dark:text-white">Thầy Cô &amp; Danh Bạ Giảng Dạy</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Quản lý thông tin liên hệ, giờ tiếp SV, mẹo ôn thi và liên kết 2 chiều với các môn học</p>
+        </div>
+        <button onclick="openTeacherModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#1D6FD6] hover:bg-[#0B3C6F] text-white shadow-sm transition flex items-center justify-center gap-1.5 no-print">
+          <span>＋</span> Thêm thầy/cô mới
+        </button>
+      </div>
+
+      <!-- Thống kê nhanh danh bạ -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Thầy/cô đã lưu</p>
+          <p id="dir-total-teachers" class="text-xl font-extrabold text-[#0B3C6F] dark:text-blue-400">0</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Môn đã gắn GV</p>
+          <p id="dir-linked-courses" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Khoa nổi bật</p>
+          <p id="dir-top-dept" class="text-sm font-bold text-indigo-600 dark:text-indigo-400 truncate mt-1">Chưa có</p>
+        </div>
+      </div>
+
+      <!-- Tìm kiếm thầy/cô -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700 no-print">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="teacher-search" type="text" placeholder="Tìm theo tên thầy/cô, khoa/bộ môn, email, SĐT hoặc môn học..." oninput="renderTeachers()" class="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+      </div>
+
+      <!-- Danh sách thẻ thầy/cô -->
+      <div id="teachers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: THẠC SĨ & NCKH ==================== -->
+    <section id="tab-master" class="tab-panel hidden fade-in space-y-5">
+      <div>
+        <h2 class="text-xl font-extrabold text-[#0B3C6F] dark:text-white">Định hướng Thạc sĩ &amp; Nghiên cứu Khoa học</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Lộ trình nối tiếp từ năm 1 đến Thạc sĩ (2026–2032) theo Quy chế Thông tư 53/2026/TT-BGDĐT</p>
+      </div>
+
+      <!-- Cảnh báo hạn IELTS 5.5 -->
+      <div class="bg-amber-50 dark:bg-amber-900/25 border border-amber-300 dark:border-amber-700 rounded-2xl p-4 flex items-start gap-3">
+        <span class="text-2xl">⚠️</span>
+        <div>
+          <h3 class="font-bold text-sm text-amber-900 dark:text-amber-300">Cảnh báo hạn chứng chỉ IELTS 5.5 (2 năm)</h3>
+          <p class="text-xs text-amber-800 dark:text-amber-200 mt-1">Chứng chỉ IELTS 5.5 dùng để quy đổi 8 TC ngoại ngữ năm nhất chỉ có hiệu lực <strong>2 năm</strong> nên sẽ hết hạn trước đợt xét tuyển Thạc sĩ năm 2030. Hãy lên kế hoạch thi lại <strong>IELTS 6.0–6.5+ (hoặc VSTEP Bậc 4)</strong> vào khoảng <strong>năm 3–4 (2029)</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Timeline các mốc quan trọng -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+        <h3 class="font-bold text-sm text-[#0B3C6F] dark:text-white mb-4">🗺️ Mốc thời gian chuẩn bị song song</h3>
+        <div class="relative border-l-2 border-blue-200 dark:border-blue-800 pl-5 space-y-5 ml-2">
+          <div class="relative">
+            <span class="absolute -left-[27px] top-0.5 w-4 h-4 rounded-full bg-[#1D6FD6] ring-4 ring-white dark:ring-slate-800"></span>
+            <p class="text-xs font-bold text-[#1D6FD6]">HK3 (T9/2027–T1/2028) — Khởi động NCKH</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Học <strong>RMET230310</strong> (Phương pháp nghiên cứu) kết hợp <strong>MATH132901</strong> (Xác suất thống kê). Tìm giảng viên hướng dẫn trong Khoa Kinh tế để triển khai đề tài NCKH sinh viên.</p>
+          </div>
+          <div class="relative">
+            <span class="absolute -left-[27px] top-0.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-800"></span>
+            <p class="text-xs font-bold text-indigo-600 dark:text-indigo-400">HK5–HK6 (2028–2029) — Công bố khoa học &amp; GPA ≥ 3.2</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Phấn đấu có ít nhất 1 bài báo kỷ yếu hội thảo/tạp chí khoa học. Duy trì GPA ≥ 3.20/4.0 để ưu thế khi xét học bổng sau đại học.</p>
+          </div>
+          <div class="relative">
+            <span class="absolute -left-[27px] top-0.5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-white dark:ring-slate-800"></span>
+            <p class="text-xs font-bold text-amber-600 dark:text-amber-400">Năm 3–4 (2029) — Thi lại Ngoại ngữ</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Đăng ký thi lại IELTS 6.0–6.5+ hoặc VSTEP Bậc 4 để đáp ứng điều kiện đầu vào Thạc sĩ (hiệu lực đến 2031).</p>
+          </div>
+          <div class="relative">
+            <span class="absolute -left-[27px] top-0.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-800"></span>
+            <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400">HK7–HK8 (2029–2030) — Khóa luận &amp; Học trước học phần</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Theo Quy chế tuyển sinh mới <strong>Thông tư 53/2026/TT-BGDĐT</strong> (hiệu lực từ 01/01/2027), liên hệ Viện Sau đại học HCMUTE (<span class="font-mono">sdh.hcmute.edu.vn</span>) tìm hiểu cơ chế học trước học phần Thạc sĩ và hoàn thành khóa luận xuất sắc.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng so sánh 2 phương án -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border-2 border-[#0B3C6F]/20 dark:border-blue-500/30 shadow-sm card-shadow">
+          <div class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-900/40 text-[#0B3C6F] dark:text-blue-300 text-[11px] font-bold mb-2">Phương án A • Tại HCMUTE</div>
+          <h3 class="font-bold text-base text-[#0B3C6F] dark:text-white">Thạc sĩ Quản lý kinh tế (8310110)</h3>
+          <ul class="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+            <li>• <strong>Khối lượng &amp; Thời gian:</strong> 60 TC / 18 tháng (1,5 năm).</li>
+            <li>• <strong>Học bổ sung:</strong> Không phải học bổ sung với ngành Kế toán – Kiểm toán.</li>
+            <li>• <strong>Học phí tham khảo (2026):</strong> ~85.000.000 đ toàn khóa.</li>
+            <li>• <strong>Lợi thế:</strong> Quen môi trường, giảng viên, có cơ hội học trước học phần từ năm 4.</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border-2 border-indigo-500/20 dark:border-indigo-500/30 shadow-sm card-shadow">
+          <div class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold mb-2">Phương án B • Tại UEH</div>
+          <h3 class="font-bold text-base text-indigo-700 dark:text-indigo-300">Thạc sĩ Kế toán</h3>
+          <ul class="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+            <li>• <strong>Khối lượng &amp; Thời gian:</strong> Tối thiểu 60 TC / 2 năm.</li>
+            <li>• <strong>Chuyên ngành:</strong> Đúng chuyên sâu Kế toán – Kiểm toán.</li>
+            <li>• <strong>Học phí tham khảo (2026):</strong> Tiếng Việt 1.650.000 đ/TC (~99tr+); Tiếng Anh 2.145.000 đ/TC (~128,7tr+).</li>
+            <li>• <strong>Định hướng:</strong> Phù hợp nếu muốn mở rộng mạng lưới &amp; chuyên sâu nghề nghiệp Kế toán.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Checklist Thạc sĩ tùy chỉnh -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="font-bold text-sm text-[#0B3C6F] dark:text-white">✅ Checklist chuẩn bị Thạc sĩ &amp; NCKH</h3>
+          <form onsubmit="addMasterTask(event)" class="flex gap-2 w-full sm:w-auto no-print">
+            <input id="new-master-task" type="text" placeholder="Thêm đầu việc mới..." class="flex-1 sm:w-56 px-3 py-1.5 rounded-lg text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#1D6FD6] text-white hover:bg-[#0B3C6F] transition">Thêm</button>
+          </form>
+        </div>
+        <div id="master-checklist" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: LƯU Ý CTĐT & CÀI ĐẶT ==================== -->
+    <section id="tab-notes" class="tab-panel hidden fade-in space-y-5">
+      <div>
+        <h2 class="text-xl font-extrabold text-[#0B3C6F] dark:text-white">Lưu ý CTĐT, Ghi chú &amp; Cài đặt</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Các điểm cần đối chiếu trong QĐ 3114/QĐ-ĐHCNKT, kênh tra cứu chính thức và quản lý dữ liệu</p>
+      </div>
+
+      <!-- Các điểm chưa đồng nhất trong PDF -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+        <h3 class="font-bold text-sm text-[#0B3C6F] dark:text-white mb-3">🔍 6 điểm cần kiểm tra lại khi ĐKHP (từ QĐ 3114/QĐ-ĐHCNKT)</h3>
+        <ol class="list-decimal list-inside space-y-2 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          <li><strong>RMET230310 (PP nghiên cứu):</strong> Mục 9 &amp; 10 (tr.13, tr.16) ghi 3 TC, nhưng Phụ lục I (tr.23) ghi 2 TC và Phụ lục II (tr.30) ghi mã <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-700 rounded">RMET220310</code>.</li>
+          <li><strong>BLAW230308 (Luật kinh tế):</strong> Yêu cầu tiên quyết <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-700 rounded">GELA236939</code> (tr.13 ghi mã cũ <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-700 rounded">GELA220405</code>); lộ trình đã xếp Pháp luật đại cương ở HK2 và Luật kinh tế ở HK4 cho an toàn.</li>
+          <li><strong>COAC331607 &amp; AUDI430207:</strong> Tr.13 ghi tiên quyết <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-700 rounded">FIAC330207</code>, tr.17 ghi <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-700 rounded">PRAC230407</code>. Lộ trình xếp theo điều kiện chặt nhất.</li>
+          <li><strong>ADFA431807 &amp; ACSO430407:</strong> Tr.13 gõ lỗi mã tiên quyết <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-700 rounded">FIAC340907</code> (đúng là <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-700 rounded">FIAC330907</code>).</li>
+          <li><strong>Giáo dục thể chất (GDTC):</strong> Tr.11 ghi 5 TC (1 bắt buộc + 4 tự chọn), trong khi tr.14 chỉ liệt kê <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-700 rounded">PHED110130</code> (1 TC) + 2 học phần tự chọn (2 TC). Cần xác nhận lại với CVHT/CTSV trước khi xét tốt nghiệp.</li>
+          <li><strong>Phụ lục II (tr.31):</strong> Có xuất hiện môn <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-700 rounded">DANA230410</code> (Phân tích dữ liệu trong TC &amp; KT) nhưng không có trong danh mục chính mục 9.</li>
+        </ol>
+      </div>
+
+      <!-- Kênh tra cứu chính thức -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+        <h3 class="font-bold text-sm text-[#0B3C6F] dark:text-white mb-3">🌐 Kênh tra cứu chính thức HCMUTE</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <p class="font-bold text-[#0B3C6F] dark:text-blue-400">Phòng CTSV</p>
+            <p class="text-slate-600 dark:text-slate-300 mt-0.5">sao.hcmute.edu.vn</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <p class="font-bold text-[#0B3C6F] dark:text-blue-400">Khoa Kinh tế</p>
+            <p class="text-slate-600 dark:text-slate-300 mt-0.5">fe.hcmute.edu.vn</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <p class="font-bold text-[#0B3C6F] dark:text-blue-400">Tư vấn sinh viên</p>
+            <p class="text-slate-600 dark:text-slate-300 mt-0.5">tuvansinhvien.hcmute.edu.vn</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+            <p class="font-bold text-[#0B3C6F] dark:text-blue-400">Viện Sau đại học</p>
+            <p class="text-slate-600 dark:text-slate-300 mt-0.5">sdh.hcmute.edu.vn</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-[#0B3C6F] dark:text-blue-400">Email CTSV</p>
+              <p class="text-slate-600 dark:text-slate-300 mt-0.5">p.cthssv@hcmute.edu.vn</p>
+            </div>
+            <button onclick="copyText('p.cthssv@hcmute.edu.vn', 'Đã sao chép email CTSV')" class="text-xs px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600">Copy</button>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-[#0B3C6F] dark:text-blue-400">Điện thoại CTSV</p>
+              <p class="text-slate-600 dark:text-slate-300 mt-0.5">(028) 37222764</p>
+            </div>
+            <button onclick="copyText('02837222764', 'Đã sao chép SĐT CTSV')" class="text-xs px-2 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nhật ký học tập / Ghi chú tự do -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="font-bold text-sm text-[#0B3C6F] dark:text-white">📝 Ghi chú tự do &amp; Nhật ký học tập</h3>
+          <button onclick="openNoteModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1D6FD6] hover:bg-[#0B3C6F] text-white transition no-print">＋ Thêm ghi chú</button>
+        </div>
+        <div id="free-notes-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Cài đặt & Dữ liệu -->
+      <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow no-print">
+        <h3 class="font-bold text-sm text-[#0B3C6F] dark:text-white mb-3">⚙️ Cài đặt &amp; Quản lý dữ liệu</h3>
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="exportJSON()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0B3C6F] hover:bg-[#1D6FD6] text-white transition">💾 Sao lưu JSON</button>
+          <label class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-100 transition cursor-pointer">
+            📂 Nhập JSON
+            <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+          </label>
+          <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">📊 Xuất Excel (CSV)</button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">🖨️ In sổ tay / PDF</button>
+          <button onclick="confirmResetData()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 transition ml-auto">↺ Khôi phục dữ liệu gốc</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Thanh điều hướng dưới đáy cho Mobile -->
+  <nav class="mobile-bottom-nav md:hidden fixed bottom-0 inset-x-0 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 z-30 flex justify-around py-1.5 shadow-lg no-print" id="mobile-nav">
+    <button data-tab="dashboard" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      <span>Tổng quan</span>
+    </button>
+    <button data-tab="roadmap" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+      <span>Lộ trình</span>
+    </button>
+    <button data-tab="teachers" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <span>Thầy Cô</span>
+    </button>
+    <button data-tab="master" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+      <span>Thạc sĩ</span>
+    </button>
+    <button data-tab="notes" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-medium">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
+      <span>Cài đặt</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL CHUNG ==================== -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <div id="modal-box" class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between">
+        <h3 id="modal-title" class="font-bold text-base text-[#0B3C6F] dark:text-white">Tiêu đề</h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500">✕</button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto flex-1 space-y-4"></div>
+      <div id="modal-footer" class="px-5 py-3.5 border-t border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 flex justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'hcmute_k26_accounting_handbook_v1';
+
+    // Thông tin học kỳ mặc định
+    const SEMESTERS = [
+      { id: 'HK1', label: 'HK1 (Đã xong)', period: 'T9/2026–T1/2027', note: 'Đã hoàn tất 16 TC chính khóa + quy đổi 8 TC ngoại ngữ từ IELTS 5.5.' },
+      { id: 'HK2', label: 'HK2 (Chuẩn bị ĐK)', period: 'T2–T6/2027', note: 'Ưu tiên ĐK Pháp luật đại cương (GELA236939) Đợt 1 để mở khóa Luật kinh tế. Đã thêm GDTC 1.' },
+      { id: 'HK3', label: 'HK3', period: 'T9/2027–T1/2028', note: 'Bắt đầu học Nguyên lý kế toán & PP nghiên cứu (RMET230310) để triển khai NCKH.' },
+      { id: 'HK4', label: 'HK4', period: 'T2–T6/2028', note: 'Năm 2 – Học Chính sách Thuế, KTTC 2, Luật kinh tế & Thực tập doanh nghiệp.' },
+      { id: 'HK5', label: 'HK5', period: 'T9/2028–T1/2029', note: 'Hoàn tất các môn chuyên ngành lõi & Chuyên đề nâng cao năng lực số.' },
+      { id: 'HK6', label: 'HK6', period: 'T2–T6/2029', note: 'Học kỳ nặng nhất (21 TC). Nên cân nhắc thi lại IELTS 6.0–6.5+ trong năm này.' },
+      { id: 'HK7', label: 'HK7', period: 'T9/2029–T1/2030', note: 'Đi thực tập tốt nghiệp & tìm hiểu học trước học phần Thạc sĩ.' },
+      { id: 'HK8', label: 'HK8', period: 'T2–T6/2030', note: 'Thực hiện Khóa luận tốt nghiệp và chuẩn bị xét tốt nghiệp.' },
+      { id: 'OTHER', label: 'GDQP / Khác', period: 'Ngoài CTĐT / Hè', note: '4 học phần Giáo dục quốc phòng (bắt buộc ngoài 132 TC).' },
+    ];
+
+    // Danh mục môn tự chọn chính thức từ QĐ 3114/QĐ-ĐHCNKT
+    const ELECTIVE_CATALOG = {
+      KHXHNV: [
+        { group: 'Nhóm 1: Văn hóa xã hội & phát triển', items: [
+          { code: 'VNCD130615', name: 'Văn hóa Việt Nam và phát triển', credits: 3 },
+          { code: 'ASCD130605', name: 'Xã hội học ứng dụng và phát triển cộng đồng', credits: 3 }
+        ]},
+        { group: 'Nhóm 2: Pháp luật trong môi trường kinh tế', items: [
+          { code: 'CGLA337039', name: 'Pháp luật về quản trị doanh nghiệp', credits: 3 },
+          { code: 'LALA337239', name: 'Pháp luật lao động', credits: 3 }
+        ]},
+        { group: 'Nhóm 3: Môi trường & phát triển bền vững', items: [
+          { code: 'CGHG130210', name: 'Biến đổi khí hậu và khí nhà kính', credits: 3 },
+          { code: 'SUDE130110', name: 'Phát triển bền vững', credits: 3 }
+        ]},
+        { group: 'Nhóm 4: Kỹ năng sống', items: [
+          { code: 'BCTH237553', name: 'Kỹ thuật chế biến thực phẩm', credits: 3 },
+          { code: 'PIDE237653', name: 'Nghệ thuật xây dựng hình ảnh cá nhân', credits: 3 }
+        ]},
+      ],
+      CSN_TC: [
+        { code: 'ORBE320106', name: 'Hành vi tổ chức', credits: 2 },
+        { code: 'CUSM321006', name: 'Quản trị quan hệ KH', credits: 2 },
+        { code: 'DECO220407', name: 'Kinh tế số', credits: 2 },
+        { code: 'INBU220508', name: 'Kinh doanh quốc tế', credits: 2 },
+        { code: 'BCUL320506', name: 'Văn hóa doanh nghiệp', credits: 2 },
+        { code: 'BPLA121808', name: 'Kế hoạch khởi nghiệp', credits: 2 },
+        { code: 'INPA421008', name: 'Thanh toán quốc tế', credits: 2 },
+      ],
+      CN_TC_B3: [
+        { code: 'APAC330607', name: 'Kế toán hành chính sự nghiệp', credits: 3 },
+        { code: 'BAAC331407', name: 'Kế toán ngân hàng', credits: 3 },
+      ],
+      CN_TC_B2: [
+        { code: 'REAC321307', name: 'Lập sổ sách kế toán trên Access', credits: 2 },
+        { code: 'REEX321207', name: 'Lập sổ sách kế toán trên Excel', credits: 2 },
+      ],
+      CN_TC_C3: [
+        { code: 'ERPS431208', name: 'Hệ thống hoạch định nguồn lực doanh nghiệp (ERP)', credits: 3 },
+        { code: 'ACBU331507', name: 'Anh văn chuyên ngành KT (Business English)', credits: 3 },
+        { code: 'SEMA430807', name: 'Thị trường chứng khoán', credits: 3 },
+        { code: 'FTMA430908', name: 'Quản trị ngoại thương', credits: 3 },
+      ],
+      GDTC_TC: [
+        { code: 'FOOT112330', name: 'Bóng đá', credits: 1 },
+        { code: 'VOLL112330', name: 'Bóng chuyền', credits: 1 },
+        { code: 'BASK112330', name: 'Bóng rổ', credits: 1 },
+        { code: 'BADM112330', name: 'Cầu lông', credits: 1 },
+        { code: 'TENN112330', name: 'Quần vợt', credits: 1 },
+        { code: 'KARA112330', name: 'Không thủ đạo', credits: 1 },
+        { code: 'CHES112330', name: 'Cờ vua', credits: 1 },
+        { code: 'PICK112330', name: 'Pickleball', credits: 1 },
+        { code: 'CHIN112330', name: 'Cờ tướng', credits: 1 },
+      ]
+    };
+
+    // Cấu trúc 54 học phần chính xác 100% (tổng 132 TC CTĐT + học phần ngoài 132 TC)
+    const DEFAULT_COURSES = [
+      // HK1 (16 TC + 8 TC IELTS = 24 TC)
+      { id: 'c1', code: 'INAC130107', name: 'Nhập môn ngành Kế toán', credits: 3, detail: '2+1', semester: 'HK1', batch: 'Đợt 1', category: 'Nhập môn ngành', countIn132: true, status: 'completed' },
+      { id: 'c2', code: 'MATH132701', name: 'Toán kinh tế 1', credits: 3, semester: 'HK1', batch: 'Đợt 1', category: 'Toán học & KHCB', countIn132: true, status: 'completed' },
+      { id: 'c3', code: 'LLCT130105', name: 'Triết học Mác - Lênin', credits: 3, semester: 'HK1', batch: 'Đợt 2', category: 'LLCT + PLĐC', countIn132: true, status: 'completed' },
+      { id: 'c4', code: 'ECON240206', name: 'Kinh tế học', credits: 4, semester: 'HK1', batch: 'Đợt 2', category: 'Cơ sở ngành (BB)', countIn132: true, status: 'completed' },
+      { id: 'c5', code: 'APCM230307', name: 'Tin học ứng dụng', credits: 3, detail: '2+1', semester: 'HK1', batch: 'Đợt 2', category: 'Tin học ứng dụng', countIn132: true, status: 'completed' },
+      { id: 'c6', code: 'ENCO140126', name: 'Kỹ năng giao tiếp tiếng Anh sơ cấp', credits: 4, semester: 'HK1', batch: 'Quy đổi', category: 'Ngoại ngữ', countIn132: true, status: 'exempted', note: 'Đã quy đổi từ chứng chỉ IELTS 5.5' },
+      { id: 'c7', code: 'ENCO240226', name: 'Kỹ năng giao tiếp tiếng Anh trung cấp', credits: 4, semester: 'HK1', batch: 'Quy đổi', category: 'Ngoại ngữ', countIn132: true, status: 'exempted', note: 'Đã quy đổi từ chứng chỉ IELTS 5.5' },
+
+      // HK2 (18 TC CTĐT + 1 TC GDTC)
+      { id: 'c8', code: 'MATH132801', name: 'Toán kinh tế 2', credits: 3, semester: 'HK2', batch: 'Đợt 1', category: 'Toán học & KHCB', prereq: 'MATH132701', countIn132: true, status: 'planned' },
+      { id: 'c9', code: 'FUMA230806', name: 'Quản trị học căn bản', credits: 3, semester: 'HK2', batch: 'Đợt 1', category: 'Cơ sở ngành (BB)', countIn132: true, status: 'planned' },
+      { id: 'c10', code: 'GELA236939', name: 'Pháp luật đại cương', credits: 3, semester: 'HK2', batch: 'Đợt 1', category: 'LLCT + PLĐC', countIn132: true, status: 'planned', note: 'Ưu tiên học Đợt 1 để mở khóa Luật kinh tế' },
+      { id: 'c11', code: 'MAMA330906', name: 'Quản trị Marketing', credits: 3, semester: 'HK2', batch: 'Đợt 2', category: 'Cơ sở ngành (BB)', countIn132: true, status: 'planned' },
+      { id: 'c12', code: 'CGLA337039', name: 'Pháp luật về quản trị doanh nghiệp', credits: 3, semester: 'HK2', batch: 'Đợt 2', category: 'Tự chọn KHXHNV', electiveGroup: 'KHXHNV', countIn132: true, status: 'planned', note: 'Tự chọn KHXHNV 1/2 (Nhóm 2 gợi ý – chọn cùng nhóm)' },
+      { id: 'c13', code: 'LALA337239', name: 'Pháp luật lao động', credits: 3, semester: 'HK2', batch: 'Đợt 2', category: 'Tự chọn KHXHNV', electiveGroup: 'KHXHNV', countIn132: true, status: 'planned', note: 'Tự chọn KHXHNV 2/2 (Nhóm 2 gợi ý – chọn cùng nhóm)' },
+      { id: 'c14', code: 'PHED110130', name: 'Giáo dục thể chất 1', credits: 1, semester: 'HK2', batch: 'Cả kỳ', category: 'GDTC & GDQP', countIn132: false, status: 'planned', note: 'Đã thêm vào HK2 theo kế hoạch 4 năm (không tính 132 TC)' },
+
+      // HK3 (19 TC CTĐT + 1 TC GDTC TC)
+      { id: 'c15', code: 'PRAC230407', name: 'Nguyên lý kế toán', credits: 3, semester: 'HK3', batch: 'Đợt 1', category: 'Cơ sở ngành (BB)', countIn132: true, status: 'not_started' },
+      { id: 'c16', code: 'MAOP230706', name: 'Tối ưu hóa', credits: 3, semester: 'HK3', batch: 'Đợt 1', category: 'Cơ sở ngành (BB)', prereq: 'MATH132801', countIn132: true, status: 'not_started' },
+      { id: 'c17', code: 'MATH132901', name: 'Xác suất thống kê ứng dụng', credits: 3, semester: 'HK3', batch: 'Đợt 1', category: 'Toán học & KHCB', prereq: 'MATH132801', countIn132: true, status: 'not_started', note: 'Phụ lục I ghi tiên quyết Toán kinh tế 1; hỗ trợ xử lý dữ liệu NCKH' },
+      { id: 'c18', code: 'RMET230310', name: 'Phương pháp nghiên cứu trong Tài chính và Kế toán', credits: 3, semester: 'HK3', batch: 'Đợt 1', category: 'Cơ sở ngành (BB)', countIn132: true, status: 'not_started', note: 'Kiểm tra cổng ĐK: tr.13/16 ghi 3 TC, Phụ lục I ghi 2 TC, Phụ lục II ghi RMET220310' },
+      { id: 'c19', code: 'DECO220407', name: 'Kinh tế số', credits: 2, semester: 'HK3', batch: 'Đợt 1', category: 'Cơ sở ngành (TC)', electiveGroup: 'CSN_TC', countIn132: true, status: 'not_started', note: 'Tự chọn CSN 1/2 (gợi ý – đổi tự do trong 7 môn)' },
+      { id: 'c20', code: 'FIAC330207', name: 'Kế toán tài chính 1', credits: 3, semester: 'HK3', batch: 'Đợt 2', category: 'Chuyên ngành (BB)', prereq: 'PRAC230407', countIn132: true, status: 'not_started' },
+      { id: 'c21', code: 'INPA421008', name: 'Thanh toán quốc tế', credits: 2, semester: 'HK3', batch: 'Đợt 2', category: 'Cơ sở ngành (TC)', electiveGroup: 'CSN_TC', countIn132: true, status: 'not_started', note: 'Tự chọn CSN 2/2 (gợi ý – đổi tự do trong 7 môn)' },
+      { id: 'c22', code: 'BADM112330', name: 'Cầu lông', credits: 1, semester: 'HK3', batch: 'Cả kỳ', category: 'GDTC & GDQP', electiveGroup: 'GDTC_TC', countIn132: false, status: 'not_started', note: 'GDTC tự chọn 1/2 (gợi ý – chọn 2 môn khác nhau trong 9 môn)' },
+
+      // HK4 (19 TC CTĐT + 1 TC GDTC TC + 1 TC CĐ DN)
+      { id: 'c23', code: 'TAPO330407', name: 'Chính sách Thuế', credits: 3, detail: '2+1', semester: 'HK4', batch: 'Đợt 1', category: 'Chuyên ngành (BB)', prereq: 'PRAC230407', countIn132: true, status: 'not_started' },
+      { id: 'c24', code: 'FIAC330907', name: 'Kế toán tài chính 2', credits: 3, semester: 'HK4', batch: 'Đợt 1', category: 'Chuyên ngành (BB)', prereq: 'PRAC230407', countIn132: true, status: 'not_started' },
+      { id: 'c25', code: 'DIBA331210', name: 'Ngân hàng số', credits: 3, semester: 'HK4', batch: 'Đợt 1', category: 'Chuyên ngành (BB)', countIn132: true, status: 'not_started' },
+      { id: 'c26', code: 'BLAW230308', name: 'Luật kinh tế', credits: 3, semester: 'HK4', batch: 'Đợt 1', category: 'Cơ sở ngành (BB)', prereq: 'GELA236939', countIn132: true, status: 'not_started', note: 'Đẩy sang HK4 sau khi hoàn thành Pháp luật đại cương ở HK2' },
+      { id: 'c27', code: 'COFI330307', name: 'Tài chính doanh nghiệp 1', credits: 3, semester: 'HK4', batch: 'Đợt 2', category: 'Chuyên ngành (BB)', countIn132: true, status: 'not_started' },
+      { id: 'c28', code: 'PRFI220210', name: 'Thực tập doanh nghiệp', credits: 2, semester: 'HK4', batch: 'Đợt 2', category: 'Thực tập DN', countIn132: true, status: 'not_started', note: 'Môn liên kết doanh nghiệp; điều kiện SV năm 2 trở lên' },
+      { id: 'c29', code: 'LLCT120205', name: 'Kinh tế chính trị Mác - Lênin', credits: 2, semester: 'HK4', batch: 'Đợt 2', category: 'LLCT + PLĐC', prereq: 'LLCT130105', countIn132: true, status: 'not_started' },
+      { id: 'c30', code: 'CHES112330', name: 'Cờ vua', credits: 1, semester: 'HK4', batch: 'Cả kỳ', category: 'GDTC & GDQP', electiveGroup: 'GDTC_TC', countIn132: false, status: 'not_started', note: 'GDTC tự chọn 2/2 (gợi ý – chọn khác môn HK3)' },
+      { id: 'c31', code: 'SEMI310026', name: 'Chuyên đề doanh nghiệp', credits: 1, semester: 'HK4', batch: 'Cả kỳ', category: 'Chuyên đề bổ trợ', countIn132: false, status: 'not_started', note: 'Chuyên đề bắt buộc không tính 132 TC' },
+
+      // HK5 (19 TC CTĐT + 3 TC CĐ năng lực số)
+      { id: 'c32', code: 'ADCF430307', name: 'Tài chính doanh nghiệp 2', credits: 3, semester: 'HK5', batch: 'Đợt 1', category: 'Chuyên ngành (BB)', prereq: 'COFI330307', countIn132: true, status: 'not_started' },
+      { id: 'c33', code: 'LLCT120405', name: 'Chủ nghĩa xã hội khoa học', credits: 2, semester: 'HK5', batch: 'Đợt 1', category: 'LLCT + PLĐC', prereq: 'LLCT120205', countIn132: true, status: 'not_started' },
+      { id: 'c34', code: 'BAAC331407', name: 'Kế toán ngân hàng', credits: 3, semester: 'HK5', batch: 'Đợt 1', category: 'Chuyên ngành (TC)', electiveGroup: 'CN_TC_B3', prereq: 'PRAC230407', countIn132: true, status: 'not_started', note: 'Tự chọn CN 3 TC (gợi ý – hoặc Kế toán HCSN)' },
+      { id: 'c35', code: 'REEX321207', name: 'Lập sổ sách kế toán trên Excel', credits: 2, detail: '1+1', semester: 'HK5', batch: 'Đợt 1', category: 'Chuyên ngành (TC)', electiveGroup: 'CN_TC_B2', prereq: 'PRAC230407', countIn132: true, status: 'not_started', note: 'Tự chọn CN 2 TC project-based (hoặc Access)' },
+      { id: 'c36', code: 'COAC331607', name: 'Kế toán chi phí', credits: 3, semester: 'HK5', batch: 'Đợt 2', category: 'Chuyên ngành (BB)', prereq: 'FIAC330207', countIn132: true, status: 'not_started', note: 'Tr.13 ghi TQ FIAC330207, tr.17 ghi PRAC230407' },
+      { id: 'c37', code: 'AUDI430207', name: 'Kiểm toán 1', credits: 3, semester: 'HK5', batch: 'Đợt 2', category: 'Chuyên ngành (BB)', prereq: 'FIAC330207', countIn132: true, status: 'not_started', note: 'Tr.13 ghi TQ FIAC330207, tr.17 ghi PRAC230407' },
+      { id: 'c38', code: 'INAC331007', name: 'Kế toán quốc tế', credits: 3, semester: 'HK5', batch: 'Đợt 2', category: 'Chuyên ngành (BB)', prereq: 'PRAC230407', countIn132: true, status: 'not_started' },
+      { id: 'c39', code: 'DICO132585', name: 'Chuyên đề nâng cao năng lực số', credits: 3, semester: 'HK5', batch: 'Cả kỳ', category: 'Chuyên đề bổ trợ', countIn132: false, status: 'not_started', note: 'Bắt buộc ngoài 132 TC; có thể đăng ký ở Hè năm 2' },
+
+      // HK6 (21 TC CTĐT)
+      { id: 'c40', code: 'ADFA431807', name: 'Kế toán tài chính nâng cao', credits: 3, semester: 'HK6', batch: 'Đợt 1', category: 'Chuyên ngành (BB)', prereq: 'FIAC330907', countIn132: true, status: 'not_started', note: 'Tr.13 gõ nhầm FIAC340907' },
+      { id: 'c41', code: 'ADAU430907', name: 'Kiểm toán 2', credits: 3, semester: 'HK6', batch: 'Đợt 1', category: 'Chuyên ngành (BB)', prereq: 'AUDI430207', countIn132: true, status: 'not_started' },
+      { id: 'c42', code: 'FIAN331410', name: 'Phân tích tài chính doanh nghiệp', credits: 3, semester: 'HK6', batch: 'Đợt 1', category: 'Chuyên ngành (BB)', prereq: 'PRAC230407', countIn132: true, status: 'not_started' },
+      { id: 'c43', code: 'MAAC430507', name: 'Kế toán quản trị', credits: 3, semester: 'HK6', batch: 'Đợt 2', category: 'Chuyên ngành (BB)', prereq: 'COAC331607', countIn132: true, status: 'not_started' },
+      { id: 'c44', code: 'ACSO430407', name: 'Phần mềm kế toán', credits: 3, detail: '2+1', semester: 'HK6', batch: 'Đợt 2', category: 'Chuyên ngành (BB)', prereq: 'FIAC330907', countIn132: true, status: 'not_started', note: 'Liên kết DN; tr.13 ghi FIAC340907, tr.17 ghi FIAC330207' },
+      { id: 'c45', code: 'FIAC430807', name: 'Lập báo cáo tài chính', credits: 3, semester: 'HK6', batch: 'Đợt 2', category: 'Chuyên ngành (BB)', prereq: 'FIAC330207', countIn132: true, status: 'not_started' },
+      { id: 'c46', code: 'ERPS431208', name: 'Hệ thống hoạch định nguồn lực doanh nghiệp (ERP)', credits: 3, detail: '2+1', semester: 'HK6', batch: 'Đợt 2', category: 'Chuyên ngành (TC)', electiveGroup: 'CN_TC_C3', countIn132: true, status: 'not_started', note: 'Tự chọn CN 3 TC (SV năm 3) – đổi sang Business English / TTCK / QTNT nếu muốn' },
+
+      // HK7 (6 TC CTĐT)
+      { id: 'c47', code: 'INTE421007', name: 'Thực tập tốt nghiệp', credits: 2, semester: 'HK7', batch: 'Đợt 1&2', category: 'Thực tập TN', countIn132: true, status: 'not_started', note: 'Điều kiện SV năm 3–4' },
+      { id: 'c48', code: 'LLCT120314', name: 'Tư tưởng Hồ Chí Minh', credits: 2, semester: 'HK7', batch: 'Đợt 1', category: 'LLCT + PLĐC', prereq: 'LLCT120205', countIn132: true, status: 'not_started' },
+      { id: 'c49', code: 'LLCT220514', name: 'Lịch sử Đảng Cộng sản Việt Nam', credits: 2, semester: 'HK7', batch: 'Đợt 2', category: 'LLCT + PLĐC', prereq: 'LLCT120405, LLCT120314', countIn132: true, status: 'not_started' },
+
+      // HK8 (6 TC CTĐT)
+      { id: 'c50', code: 'GRAT462107', name: 'Khóa luận tốt nghiệp', credits: 6, semester: 'HK8', batch: 'Đợt 1&2', category: 'Khóa luận TN', countIn132: true, status: 'not_started', note: 'Điều kiện SV năm 4; kết hợp số liệu thực tập & định hướng NCKH' },
+
+      // GDQP (Ngoài CTĐT)
+      { id: 'c51', code: 'GDQP110131', name: 'Giáo dục quốc phòng 1', credits: 1, semester: 'OTHER', batch: 'Ngoài CTĐT', category: 'GDTC & GDQP', countIn132: false, status: 'not_started' },
+      { id: 'c52', code: 'GDQP110231', name: 'Giáo dục quốc phòng 2', credits: 1, semester: 'OTHER', batch: 'Ngoài CTĐT', category: 'GDTC & GDQP', countIn132: false, status: 'not_started' },
+      { id: 'c53', code: 'GDQP110331', name: 'Giáo dục quốc phòng 3', credits: 1, semester: 'OTHER', batch: 'Ngoài CTĐT', category: 'GDTC & GDQP', countIn132: false, status: 'not_started' },
+      { id: 'c54', code: 'GDQP110431', name: 'Giáo dục quốc phòng 4', credits: 1, semester: 'OTHER', batch: 'Ngoài CTĐT', category: 'GDTC & GDQP', countIn132: false, status: 'not_started' },
+    ];
+
+    const DEFAULT_STATE = {
+      profile: {
+        name: 'Mạc Hồ Thiện Nhân',
+        school: 'Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCMUTE) – Khoa Kinh tế',
+        address: '01 Võ Văn Ngân, Phường Thủ Đức, TP. Hồ Chí Minh',
+        major: 'Kế toán (Accounting)',
+        majorCode: '7340301',
+        cohort: 'K26 (2026–2030) • Chuẩn 4 năm',
+        decision: 'Quyết định số 3114/QĐ-ĐHCNKT ngày 18/8/2026',
+        english: 'Đã đạt IELTS 5.5 & quy đổi thành công 8 TC (ENCO140126, ENCO240226)',
+        currentSemester: 'Chuẩn bị đăng ký HK2 (T2–T6/2027)',
+        targetGpa: 3.20,
+      },
+      semesterNotes: SEMESTERS.reduce((acc, s) => ({ ...acc, [s.id]: s.note }), {}),
+      courses: DEFAULT_COURSES,
+      teachers: [], // Không bịa tên thầy/cô giả
+      masterChecklist: [
+        { id: 'm1', text: 'Hoàn thành RMET230310 & chọn giảng viên hướng dẫn NCKH (HK3)', done: false },
+        { id: 'm2', text: 'Công bố ít nhất 1 bài báo khoa học / kỷ yếu hội thảo sinh viên', done: false },
+        { id: 'm3', text: 'Thi lại IELTS mục tiêu 6.0–6.5+ (hoặc VSTEP Bậc 4) trước khi bản 5.5 hết hạn', done: false },
+        { id: 'm4', text: 'Duy trì GPA tích lũy >= 3.20 / 4.0', done: false },
+        { id: 'm5', text: 'Liên hệ Viện SĐH HCMUTE hỏi chính sách học trước học phần Thạc sĩ (TT 53/2026)', done: false },
+      ],
+      freeNotes: [
+        { id: 'n1', title: 'Lưu ý đăng ký HK2', date: '2026-12-30', content: 'Nhớ kiểm tra lịch mở lớp Pháp luật đại cương (GELA236939) Đợt 1 và xếp chung với GDTC 1 (PHED110130) để không trùng giờ.' }
+      ],
+      theme: 'light',
+      activeTab: 'dashboard',
+      activeSemester: 'ALL',
+    };
+
+    // Khởi tạo State từ localStorage
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          profile: { ...DEFAULT_STATE.profile, ...(parsed.profile || {}) },
+          semesterNotes: { ...DEFAULT_STATE.semesterNotes, ...(parsed.semesterNotes || {}) },
+        };
+      } catch (e) {
+        console.error('Lỗi đọc localStorage:', e);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState(toastMsg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (toastMsg) showToast(toastMsg, 'success');
+      } catch (e) {
+        showToast('Không thể lưu dữ liệu vào trình duyệt!', 'error');
+      }
+    }
+
+    // ==================== TIỆN ÍCH CHUNG ====================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-[#0B3C6F] text-white',
+      };
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 fade-in ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ'}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 250);
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function copyText(text, successMsg = 'Đã sao chép!') {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Không thể sao chép tự động', 'error');
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Quy đổi điểm thang 10 -> Chữ & Thang 4 (chuẩn Thông tư 08/2021)
+    function convertScore(score10) {
+      if (score10 === '' || score10 === null || score10 === undefined || isNaN(score10)) return null;
+      const s = Number(score10);
+      if (s >= 8.5) return { letter: 'A', gpa4: 4.0 };
+      if (s >= 8.0) return { letter: 'B+', gpa4: 3.5 };
+      if (s >= 7.0) return { letter: 'B', gpa4: 3.0 };
+      if (s >= 6.5) return { letter: 'C+', gpa4: 2.5 };
+      if (s >= 5.5) return { letter: 'C', gpa4: 2.0 };
+      if (s >= 5.0) return { letter: 'D+', gpa4: 1.5 };
+      if (s >= 4.0) return { letter: 'D', gpa4: 1.0 };
+      return { letter: 'F', gpa4: 0.0 };
+    }
+
+    function getStanding(gpa4) {
+      if (gpa4 === null) return 'Chưa có điểm số';
+      if (gpa4 >= 3.6) return 'Xuất sắc';
+      if (gpa4 >= 3.2) return 'Giỏi';
+      if (gpa4 >= 2.5) return 'Khá';
+      if (gpa4 >= 2.0) return 'Trung bình';
+      return 'Cần cải thiện';
+    }
+
+    function getAvatarColor(name) {
+      const palette = ['#0B3C6F', '#1D6FD6', '#059669', '#D97706', '#4F46E5', '#BE123C', '#0F766E', '#6D28D9'];
+      let hash = 0;
+      for (let i = 0; i < (name || '').length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      return palette[Math.abs(hash) % palette.length];
+    }
+
+    function getInitials(name) {
+      const parts = (name || '').trim().split(/\s+/);
+      if (parts.length === 0) return 'GV';
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    const STATUS_META = {
+      completed:   { label: 'Hoàn thành', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-700' },
+      exempted:    { label: 'Đã quy đổi', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-900/30 dark:text-indigo-300 dark:border-indigo-700' },
+      in_progress: { label: 'Đang học',   cls: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700' },
+      planned:     { label: 'Chuẩn bị ĐK',cls: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-700' },
+      not_started: { label: 'Chưa học',   cls: 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-700 dark:text-slate-300 dark:border-slate-600' },
+      retake:      { label: 'Học lại',    cls: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-900/30 dark:text-rose-300 dark:border-rose-700' },
+    };
+
+    // ==================== DARK MODE ====================
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.querySelectorAll('.theme-icon').forEach(el => el.textContent = isDark ? '☀️' : '🌙');
+    }
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+    document.getElementById('theme-toggle-desktop').addEventListener('click', toggleTheme);
+    document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+
+    // ==================== ĐIỀU HƯỚNG TAB ====================
+    function switchTab(tabId, semesterFilter = null) {
+      state.activeTab = tabId;
+      if (semesterFilter) state.activeSemester = semesterFilter;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-${tabId}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      // Style desktop nav
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left ${active ? 'bg-white/20 text-white shadow-sm' : 'text-blue-100 hover:bg-white/10'}`;
+      });
+      // Style mobile nav
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = `mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-semibold ${active ? 'text-[#1D6FD6] dark:text-blue-400' : 'text-slate-500 dark:text-slate-400'}`;
+      });
+
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-btn, .mob-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // ==================== MODAL SYSTEM ====================
+    function openModal(title, bodyHtml, footerHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-footer').innerHTML = footerHtml;
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    // ==================== RENDER TẤT CẢ ====================
+    function renderAll() {
+      updateHeaderAndStats();
+      renderDashboard();
+      renderRoadmap();
+      renderTeachers();
+      renderMasterChecklist();
+      renderFreeNotes();
+    }
+
+    function computeMetrics() {
+      const in132 = state.courses.filter(c => c.countIn132);
+      const totalCredits = in132.reduce((sum, c) => sum + Number(c.credits || 0), 0);
+      const doneCredits = in132
+        .filter(c => c.status === 'completed' || c.status === 'exempted')
+        .reduce((sum, c) => sum + Number(c.credits || 0), 0);
+      const remainingCredits = Math.max(0, totalCredits - doneCredits);
+      const pct = totalCredits > 0 ? ((doneCredits / totalCredits) * 100).toFixed(1) : '0.0';
+
+      // GPA chỉ tính môn Hoàn thành (bỏ qua exempted / không tính 132) có nhập điểm
+      let sumW10 = 0, sumW4 = 0, gpaCreds = 0;
+      in132.forEach(c => {
+        if (c.status === 'completed' && c.score10 !== undefined && c.score10 !== '' && c.score10 !== null && !isNaN(c.score10)) {
+          const s10 = Number(c.score10);
+          const conv = c.gpa4Override !== undefined && c.gpa4Override !== '' && c.gpa4Override !== null
+            ? Number(c.gpa4Override)
+            : convertScore(s10).gpa4;
+          const cr = Number(c.credits || 0);
+          sumW10 += s10 * cr;
+          sumW4 += conv * cr;
+          gpaCreds += cr;
+        }
+      });
+      const gpa10 = gpaCreds > 0 ? (sumW10 / gpaCreds) : null;
+      const gpa4 = gpaCreds > 0 ? (sumW4 / gpaCreds) : null;
+
+      const linkedCoursesCount = state.courses.filter(c => c.teacherId && state.teachers.some(t => t.id === c.teacherId)).length;
+
+      return { totalCredits, doneCredits, remainingCredits, pct, gpa10, gpa4, gpaCreds, linkedCoursesCount };
+    }
+
+    function updateHeaderAndStats() {
+      const m = computeMetrics();
+      document.getElementById('sidebar-student-name').textContent = state.profile.name;
+      document.getElementById('sidebar-progress-bar').style.width = `${m.pct}%`;
+      document.getElementById('sidebar-progress-text').textContent = `${m.doneCredits} / ${m.totalCredits} tín chỉ (${m.pct}%)`;
+      document.getElementById('sidebar-teacher-badge').textContent = state.teachers.length;
+      document.getElementById('mobile-header-subtitle').textContent = `${m.doneCredits} / ${m.totalCredits} TC • ${m.pct}%`;
+    }
+
+    // ==================== RENDER DASHBOARD ====================
+    function renderDashboard() {
+      const m = computeMetrics();
+      document.getElementById('profile-name').textContent = state.profile.name;
+      document.getElementById('profile-cohort').textContent = state.profile.cohort;
+      document.getElementById('profile-school').textContent = state.profile.school;
+      document.getElementById('profile-meta').textContent = `Ngành ${state.profile.major} (${state.profile.majorCode}) • ${state.profile.decision} • ${state.profile.english}`;
+
+      document.getElementById('dash-credits-done').textContent = m.doneCredits;
+      document.getElementById('dash-credits-total').textContent = m.totalCredits;
+      document.getElementById('dash-credits-percent').textContent = `${m.pct}%`;
+      document.getElementById('dash-progress-bar').style.width = `${Math.min(100, Number(m.pct))}%`;
+
+      document.getElementById('stat-remaining').textContent = m.remainingCredits;
+      document.getElementById('stat-gpa').textContent = m.gpa4 !== null ? `${m.gpa4.toFixed(2)} / ${m.gpa10.toFixed(2)}` : '-- / --';
+      document.getElementById('stat-standing').textContent = m.gpa4 !== null ? `Học lực: ${getStanding(m.gpa4)} (${m.gpaCreds} TC)` : 'Nhập điểm để tự tính';
+      document.getElementById('stat-target-gpa').textContent = Number(state.profile.targetGpa || 3.2).toFixed(2);
+      document.getElementById('stat-teachers').textContent = `${state.teachers.length} / ${m.linkedCoursesCount}`;
+      document.getElementById('stat-teachers-sub').textContent = `${m.linkedCoursesCount} môn đã gắn giảng viên`;
+
+      // Biểu đồ thanh 8 học kỳ
+      const semBars = document.getElementById('dash-semester-bars');
+      semBars.innerHTML = SEMESTERS.filter(s => s.id !== 'OTHER').map(s => {
+        const list = state.courses.filter(c => c.semester === s.id && c.countIn132);
+        const tot = list.reduce((a, b) => a + Number(b.credits || 0), 0);
+        const done = list.filter(c => c.status === 'completed' || c.status === 'exempted').reduce((a, b) => a + Number(b.credits || 0), 0);
+        const p = tot > 0 ? Math.round((done / tot) * 100) : 0;
+        return `
+          <div onclick="switchTab('roadmap','${s.id}')" class="cursor-pointer group">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-semibold text-slate-700 dark:text-slate-200 group-hover:text-[#1D6FD6]">${s.id} <span class="text-[10px] font-normal text-slate-400">(${s.period})</span></span>
+              <span class="font-bold text-slate-600 dark:text-slate-300">${done}/${tot} TC</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#0B3C6F] to-emerald-500 rounded-full transition-all" style="width:${p}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Biểu đồ khối kiến thức
+      const blocks = [
+        { label: 'LLCT + Pháp luật đại cương', target: 14, keys: ['LLCT + PLĐC'] },
+        { label: 'Tin học ứng dụng', target: 3, keys: ['Tin học ứng dụng'] },
+        { label: 'Ngoại ngữ (IELTS 5.5)', target: 8, keys: ['Ngoại ngữ'] },
+        { label: 'Tự chọn KHXHNV', target: 6, keys: ['Tự chọn KHXHNV'] },
+        { label: 'Toán học & KHCB', target: 9, keys: ['Toán học & KHCB'] },
+        { label: 'Nhập môn ngành', target: 3, keys: ['Nhập môn ngành'] },
+        { label: 'Cơ sở ngành (Bắt buộc)', target: 22, keys: ['Cơ sở ngành (BB)'] },
+        { label: 'Cơ sở ngành (Tự chọn)', target: 4, keys: ['Cơ sở ngành (TC)'] },
+        { label: 'Chuyên ngành (Bắt buộc)', target: 45, keys: ['Chuyên ngành (BB)'] },
+        { label: 'Chuyên ngành (Tự chọn)', target: 8, keys: ['Chuyên ngành (TC)'] },
+        { label: 'Thực tập doanh nghiệp', target: 2, keys: ['Thực tập DN'] },
+        { label: 'Thực tập tốt nghiệp', target: 2, keys: ['Thực tập TN'] },
+        { label: 'Khóa luận tốt nghiệp', target: 6, keys: ['Khóa luận TN'] },
+      ];
+      document.getElementById('dash-block-bars').innerHTML = blocks.map(b => {
+        const list = state.courses.filter(c => c.countIn132 && b.keys.includes(c.category));
+        const done = list.filter(c => c.status === 'completed' || c.status === 'exempted').reduce((a, c) => a + Number(c.credits || 0), 0);
+        const p = Math.min(100, Math.round((done / b.target) * 100));
+        return `
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <span class="text-slate-600 dark:text-slate-300 font-medium">${b.label}</span>
+              <span class="font-bold text-slate-700 dark:text-slate-200">${done}/${b.target} TC</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full ${done >= b.target ? 'bg-emerald-500' : 'bg-[#1D6FD6]'} rounded-full" style="width:${p}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Checklist học phần ngoài 132 TC
+      const extras = state.courses.filter(c => !c.countIn132);
+      document.getElementById('dash-extra-checklist').innerHTML = extras.map(c => {
+        const checked = c.status === 'completed' || c.status === 'exempted';
+        return `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-200 dark:bg-emerald-900/20 dark:border-emerald-800' : 'bg-slate-50 border-slate-200 dark:bg-slate-900/50 dark:border-slate-700'} cursor-pointer transition">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCourseDone('${c.id}', this.checked)" class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4 shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-semibold truncate ${checked ? 'line-through text-emerald-800 dark:text-emerald-300' : 'text-slate-700 dark:text-slate-200'}">${escapeHtml(c.name)}</p>
+              <p class="text-[10px] text-slate-400 font-mono">${escapeHtml(c.code)} • ${c.semester}</p>
+            </div>
+          </label>`;
+      }).join('');
+    }
+
+    function toggleCourseDone(id, isDone) {
+      const c = state.courses.find(x => x.id === id);
+      if (!c) return;
+      c.status = isDone ? 'completed' : 'not_started';
+      saveState(`Đã cập nhật ${c.code}`);
+      renderAll();
+    }
+
+    // ==================== RENDER ROADMAP ====================
+    function renderRoadmap() {
+      // Render Pills
+      const pillsEl = document.getElementById('semester-pills');
+      const pillItems = [{ id: 'ALL', label: 'Tất cả' }, ...SEMESTERS];
+      pillsEl.innerHTML = pillItems.map(p => {
+        const active = state.activeSemester === p.id;
+        return `<button onclick="state.activeSemester='${p.id}'; renderRoadmap();" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-[#0B3C6F] text-white shadow-sm' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400'}">${p.label}</button>`;
+      }).join('');
+
+      const q = (document.getElementById('course-search').value || '').trim().toLowerCase();
+      const fStatus = document.getElementById('filter-status').value;
+      const fBatch = document.getElementById('filter-batch').value;
+      const fNoTeacher = document.getElementById('filter-no-teacher').checked;
+
+      const targetSems = state.activeSemester === 'ALL'
+        ? SEMESTERS
+        : SEMESTERS.filter(s => s.id === state.activeSemester);
+
+      const container = document.getElementById('roadmap-content');
+      let html = '';
+
+      targetSems.forEach(sem => {
+        let semCourses = state.courses.filter(c => c.semester === sem.id);
+        const totalIn132 = semCourses.filter(c => c.countIn132).reduce((a, b) => a + Number(b.credits || 0), 0);
+        const totalExtra = semCourses.filter(c => !c.countIn132).reduce((a, b) => a + Number(b.credits || 0), 0);
+
+        const filtered = semCourses.filter(c => {
+          const teacher = state.teachers.find(t => t.id === c.teacherId);
+          if (fStatus !== 'all' && c.status !== fStatus) return false;
+          if (fBatch !== 'all' && c.batch !== fBatch) return false;
+          if (fNoTeacher && teacher) return false;
+          if (q) {
+            const hay = `${c.code} ${c.name} ${c.prereq || ''} ${c.category || ''} ${teacher ? teacher.degree + ' ' + teacher.name : ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (state.activeSemester === 'ALL' && filtered.length === 0 && (q || fStatus !== 'all' || fBatch !== 'all' || fNoTeacher)) {
+          return;
+        }
+
+        html += `
+          <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm card-shadow overflow-hidden">
+            <!-- Header học kỳ -->
+            <div class="px-4 sm:px-5 py-3.5 bg-slate-50 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-extrabold text-sm sm:text-base text-[#0B3C6F] dark:text-white">${sem.label}</h3>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400">(${sem.period})</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-[#0B3C6F] dark:bg-blue-900/40 dark:text-blue-300">${totalIn132} TC CTĐT${totalExtra > 0 ? ` + ${totalExtra} TC ngoài` : ''}</span>
+                </div>
+                <p onclick="editSemesterNote('${sem.id}')" title="Bấm để sửa ghi chú học kỳ" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 cursor-pointer hover:text-[#1D6FD6] transition">
+                  📝 ${escapeHtml(state.semesterNotes[sem.id] || 'Bấm để thêm ghi chú học kỳ...')}
+                </p>
+              </div>
+              <button onclick="openCourseModal(null, '${sem.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 hover:border-blue-400 text-[#0B3C6F] dark:text-blue-300 transition no-print">
+                ＋ Thêm môn vào ${sem.id}
+              </button>
+            </div>
+
+            <!-- Danh sách môn học -->
+            <div class="divide-y divide-slate-100 dark:divide-slate-700/70">
+              ${filtered.length === 0 ? `<div class="p-6 text-center text-xs text-slate-400">Không có môn học phù hợp bộ lọc.</div>` : filtered.map(c => renderCourseRow(c)).join('')}
+            </div>
+          </div>`;
+      });
+
+      container.innerHTML = html || `<div class="bg-white dark:bg-slate-800 rounded-2xl p-10 text-center text-sm text-slate-400 border border-slate-200 dark:border-slate-700">Không tìm thấy học phần nào khớp điều kiện tìm kiếm.</div>`;
+    }
+
+    function renderCourseRow(c) {
+      const teacher = state.teachers.find(t => t.id === c.teacherId);
+      const st = STATUS_META[c.status] || STATUS_META.not_started;
+      const conv = convertScore(c.score10);
+      const gpaDisp = (c.score10 !== undefined && c.score10 !== '' && c.score10 !== null && !isNaN(c.score10))
+        ? `${Number(c.score10).toFixed(1)} (${conv.letter})`
+        : '';
+
+      return `
+        <div class="p-4 hover:bg-slate-50/70 dark:hover:bg-slate-700/20 transition flex flex-col lg:flex-row lg:items-center gap-3.5">
+          <!-- Thông tin môn học -->
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-[#0B3C6F] dark:text-blue-300">${escapeHtml(c.code)}</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">${escapeHtml(c.batch)}</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-700/80 dark:text-slate-300">${escapeHtml(c.category)}</span>
+              ${!c.countIn132 ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-700">Không tính 132 TC</span>` : ''}
+            </div>
+            <h4 class="font-bold text-sm text-slate-800 dark:text-white leading-snug">
+              ${escapeHtml(c.name)} <span class="font-semibold text-xs text-slate-500 dark:text-slate-400">(${c.credits}${c.detail ? ` • ${c.detail}` : ''} TC)</span>
+            </h4>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+              ${c.prereq ? `<span>🔗 Tiên quyết: <strong class="font-mono text-slate-700 dark:text-slate-300">${escapeHtml(c.prereq)}</strong></span>` : ''}
+              ${c.schedule || c.room ? `<span>🕒 ${escapeHtml([c.schedule, c.room].filter(Boolean).join(' • '))}</span>` : ''}
+              ${gpaDisp ? `<span class="font-bold text-emerald-600 dark:text-emerald-400">🎯 Điểm: ${gpaDisp}</span>` : ''}
+            </div>
+            ${c.note ? `<p class="text-[11px] italic text-slate-500 dark:text-slate-400">💡 ${escapeHtml(c.note)}</p>` : ''}
+            ${c.electiveGroup ? `
+              <button onclick="openElectiveSwapModal('${c.id}')" class="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline no-print">
+                ⇄ Đổi môn tự chọn nhanh
+              </button>` : ''}
+          </div>
+
+          <!-- Khu vực Thầy / Cô giảng dạy -->
+          <div class="lg:w-60 shrink-0">
+            ${teacher ? `
+              <button onclick="openAssignTeacherModal('${c.id}')" class="w-full flex items-center gap-2.5 p-2 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900/50 hover:border-blue-400 transition text-left">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:${getAvatarColor(teacher.name)}">${getInitials(teacher.name)}</div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtml(teacher.degree ? teacher.degree + ' ' : '')}${escapeHtml(teacher.name)}</p>
+                  <p class="text-[10px] text-slate-400 truncate">${escapeHtml(teacher.dept || teacher.email || 'Bấm để đổi / xem')}</p>
+                </div>
+              </button>
+            ` : `
+              <button onclick="openAssignTeacherModal('${c.id}')" class="w-full px-3 py-2 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-600 hover:border-[#1D6FD6] hover:bg-blue-50/50 dark:hover:bg-blue-900/20 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#1D6FD6] transition flex items-center justify-center gap-1.5 no-print">
+                <span>＋</span> Thêm thầy/cô
+              </button>
+            `}
+          </div>
+
+          <!-- Trạng thái & Nút sửa -->
+          <div class="flex items-center gap-2 shrink-0 no-print">
+            <select onchange="changeCourseStatus('${c.id}', this.value)" class="text-[11px] font-bold px-2.5 py-2 rounded-xl border focus:outline-none cursor-pointer ${st.cls}">
+              ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${c.status === k ? 'selected' : ''}>${v.label}</option>`).join('')}
+            </select>
+            <button onclick="openCourseModal('${c.id}')" title="Chỉnh sửa chi tiết" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-100 transition">
+              Sửa
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function changeCourseStatus(id, newStatus) {
+      const c = state.courses.find(x => x.id === id);
+      if (!c) return;
+      c.status = newStatus;
+      saveState(`Đã chuyển ${c.code} sang "${STATUS_META[newStatus].label}"`);
+      renderAll();
+    }
+
+    function editSemesterNote(semId) {
+      const sem = SEMESTERS.find(s => s.id === semId);
+      openModal(
+        `Ghi chú ${sem.label}`,
+        `<textarea id="sem-note-input" rows="4" class="w-full p-3 rounded-xl text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">${escapeHtml(state.semesterNotes[semId] || '')}</textarea>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Hủy</button>
+         <button onclick="saveSemesterNote('${semId}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1D6FD6] text-white">Lưu ghi chú</button>`
+      );
+    }
+    function saveSemesterNote(semId) {
+      state.semesterNotes[semId] = document.getElementById('sem-note-input').value.trim();
+      saveState('Đã lưu ghi chú học kỳ');
+      closeModal();
+      renderRoadmap();
+    }
+
+    // Modal Đổi môn tự chọn nhanh
+    function openElectiveSwapModal(courseId) {
+      const c = state.courses.find(x => x.id === courseId);
+      if (!c || !c.electiveGroup) return;
+      const g = c.electiveGroup;
+      let optionsHtml = '';
+
+      if (g === 'KHXHNV') {
+        optionsHtml = ELECTIVE_CATALOG.KHXHNV.map(grp => `
+          <div class="mb-3">
+            <p class="text-[11px] font-bold text-[#0B3C6F] dark:text-blue-400 mb-1.5">${grp.group}</p>
+            <div class="space-y-1.5">
+              ${grp.items.map(it => `
+                <button onclick="applyElectiveSwap('${c.id}', '${it.code}', '${escapeHtml(it.name)}', ${it.credits})" class="w-full text-left px-3 py-2 rounded-xl border text-xs flex justify-between items-center ${c.code === it.code ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 font-bold' : 'border-slate-200 dark:border-slate-700 hover:border-blue-400'}">
+                  <span><strong class="font-mono">${it.code}</strong> – ${escapeHtml(it.name)}</span>
+                  <span class="text-slate-400">${it.credits} TC</span>
+                </button>`).join('')}
+            </div>
+          </div>`).join('');
+      } else {
+        const items = ELECTIVE_CATALOG[g] || [];
+        optionsHtml = `<div class="space-y-1.5">${items.map(it => `
+          <button onclick="applyElectiveSwap('${c.id}', '${it.code}', '${escapeHtml(it.name)}', ${it.credits})" class="w-full text-left px-3 py-2 rounded-xl border text-xs flex justify-between items-center ${c.code === it.code ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 font-bold' : 'border-slate-200 dark:border-slate-700 hover:border-blue-400'}">
+            <span><strong class="font-mono">${it.code}</strong> – ${escapeHtml(it.name)}</span>
+            <span class="text-slate-400">${it.credits} TC</span>
+          </button>`).join('')}</div>`;
+      }
+
+      openModal(
+        'Đổi môn tự chọn nhanh (QĐ 3114)',
+        `<p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Đang chọn: <strong>${escapeHtml(c.code)} – ${escapeHtml(c.name)}</strong></p>${optionsHtml}`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Đóng</button>`
+      );
+    }
+    function applyElectiveSwap(courseId, code, name, credits) {
+      const c = state.courses.find(x => x.id === courseId);
+      if (!c) return;
+      c.code = code;
+      c.name = name;
+      c.credits = credits;
+      saveState(`Đã đổi sang ${code} – ${name}`);
+      closeModal();
+      renderAll();
+    }
+
+    // Modal Thêm / Sửa Môn học
+    function openCourseModal(courseId = null, defaultSem = 'HK2') {
+      const isEdit = Boolean(courseId);
+      const c = isEdit ? state.courses.find(x => x.id === courseId) : {
+        code: '', name: '', credits: 3, detail: '', semester: defaultSem, batch: 'Đợt 1',
+        category: 'Chuyên ngành (BB)', countIn132: true, prereq: '', status: 'planned',
+        score10: '', schedule: '', room: '', teacherId: '', assistant: '', link: '', note: ''
+      };
+
+      const teacherOpts = `<option value="">-- Chưa chọn thầy/cô --</option>` +
+        state.teachers.map(t => `<option value="${t.id}" ${c.teacherId === t.id ? 'selected' : ''}>${escapeHtml((t.degree ? t.degree + ' ' : '') + t.name)}</option>`).join('');
+
+      const body = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Mã học phần *</label>
+            <input id="mc-code" value="${escapeHtml(c.code)}" placeholder="VD: PRAC230407" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Số tín chỉ *</label>
+            <input id="mc-credits" type="number" min="0" max="15" step="0.5" value="${c.credits}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Tên học phần *</label>
+            <input id="mc-name" value="${escapeHtml(c.name)}" placeholder="VD: Nguyên lý kế toán" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Học kỳ</label>
+            <select id="mc-sem" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              ${SEMESTERS.map(s => `<option value="${s.id}" ${c.semester === s.id ? 'selected' : ''}>${s.label}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Đợt học</label>
+            <select id="mc-batch" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              ${['Đợt 1', 'Đợt 2', 'Cả kỳ', 'Đợt 1&2', 'Quy đổi', 'Ngoài CTĐT'].map(b => `<option value="${b}" ${c.batch === b ? 'selected' : ''}>${b}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Khối kiến thức</label>
+            <input id="mc-cat" value="${escapeHtml(c.category)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Trạng thái</label>
+            <select id="mc-status" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${c.status === k ? 'selected' : ''}>${v.label}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Điểm tổng kết (Thang 10)</label>
+            <input id="mc-score" type="number" min="0" max="10" step="0.1" value="${c.score10 ?? ''}" placeholder="VD: 8.5" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Thầy / Cô giảng dạy</label>
+            <select id="mc-teacher" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">${teacherOpts}</select>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Lịch học</label>
+            <input id="mc-schedule" value="${escapeHtml(c.schedule || '')}" placeholder="VD: Thứ 2 (1-3)" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Phòng học</label>
+            <input id="mc-room" value="${escapeHtml(c.room || '')}" placeholder="VD: A2-101A" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Môn tiên quyết</label>
+            <input id="mc-prereq" value="${escapeHtml(c.prereq || '')}" placeholder="VD: PRAC230407" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono" />
+          </div>
+          <div class="flex items-center pt-5">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="mc-count" type="checkbox" ${c.countIn132 ? 'checked' : ''} class="rounded text-blue-600 w-4 h-4" />
+              <span class="font-semibold text-slate-700 dark:text-slate-200">Tính vào 132 TC CTĐT</span>
+            </label>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Ghi chú học tập</label>
+            <textarea id="mc-note" rows="2" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">${escapeHtml(c.note || '')}</textarea>
+          </div>
+        </div>`;
+
+      const footer = `
+        ${isEdit ? `<button onclick="confirmDeleteCourse('${c.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 mr-auto">Xóa môn</button>` : ''}
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Hủy</button>
+        <button onclick="saveCourse('${courseId || ''}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1D6FD6] text-white">Lưu môn học</button>`;
+
+      openModal(isEdit ? 'Chỉnh sửa học phần' : 'Thêm học phần mới', body, footer);
+    }
+
+    function saveCourse(courseId) {
+      const code = document.getElementById('mc-code').value.trim();
+      const name = document.getElementById('mc-name').value.trim();
+      if (!code || !name) { showToast('Vui lòng nhập Mã và Tên học phần', 'error'); return; }
+
+      const data = {
+        code, name,
+        credits: Number(document.getElementById('mc-credits').value || 0),
+        semester: document.getElementById('mc-sem').value,
+        batch: document.getElementById('mc-batch').value,
+        category: document.getElementById('mc-cat').value.trim() || 'Khác',
+        status: document.getElementById('mc-status').value,
+        score10: document.getElementById('mc-score').value,
+        teacherId: document.getElementById('mc-teacher').value,
+        schedule: document.getElementById('mc-schedule').value.trim(),
+        room: document.getElementById('mc-room').value.trim(),
+        prereq: document.getElementById('mc-prereq').value.trim(),
+        countIn132: document.getElementById('mc-count').checked,
+        note: document.getElementById('mc-note').value.trim(),
+      };
+
+      if (courseId) {
+        const idx = state.courses.findIndex(x => x.id === courseId);
+        if (idx !== -1) state.courses[idx] = { ...state.courses[idx], ...data };
+        saveState(`Đã cập nhật môn ${code}`);
+      } else {
+        state.courses.push({ id: 'c_' + Date.now(), ...data });
+        saveState(`Đã thêm môn ${code}`);
+      }
+      closeModal();
+      renderAll();
+    }
+
+    function confirmDeleteCourse(id) {
+      const c = state.courses.find(x => x.id === id);
+      if (!c) return;
+      openModal(
+        'Xác nhận xóa học phần',
+        `<p class="text-xs text-slate-600 dark:text-slate-300">Bạn có chắc muốn xóa môn <strong>${escapeHtml(c.code)} – ${escapeHtml(c.name)}</strong> khỏi lộ trình?</p>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Hủy</button>
+         <button onclick="deleteCourse('${id}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white">Xóa ngay</button>`
+      );
+    }
+    function deleteCourse(id) {
+      state.courses = state.courses.filter(x => x.id !== id);
+      saveState('Đã xóa môn học');
+      closeModal();
+      renderAll();
+    }
+
+    // ==================== GẮN NHANH THẦY / CÔ ====================
+    function openAssignTeacherModal(courseId) {
+      const c = state.courses.find(x => x.id === courseId);
+      if (!c) return;
+
+      const listHtml = state.teachers.length > 0
+        ? `<div class="space-y-2 mb-4">
+            <p class="text-[11px] font-bold uppercase text-slate-500">Chọn từ danh bạ đã lưu:</p>
+            ${state.teachers.map(t => `
+              <button onclick="assignTeacherToCourse('${c.id}', '${t.id}')" class="w-full flex items-center gap-3 p-2.5 rounded-xl border text-left transition ${c.teacherId === t.id ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30' : 'border-slate-200 dark:border-slate-700 hover:border-blue-400'}">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold shrink-0" style="background:${getAvatarColor(t.name)}">${getInitials(t.name)}</div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-bold truncate">${escapeHtml((t.degree ? t.degree + ' ' : '') + t.name)}</p>
+                  <p class="text-[10px] text-slate-400 truncate">${escapeHtml(t.dept || t.email || 'Không rõ khoa')}</p>
+                </div>
+                ${c.teacherId === t.id ? `<span class="text-emerald-600 font-bold text-xs">Đang gắn</span>` : ''}
+              </button>`).join('')}
+            ${c.teacherId ? `<button onclick="assignTeacherToCourse('${c.id}', '')" class="text-xs text-rose-600 font-semibold hover:underline">✕ Gỡ thầy/cô khỏi môn này</button>` : ''}
+          </div>`
+        : `<p class="text-xs text-slate-500 mb-3 bg-slate-50 dark:bg-slate-900 p-3 rounded-xl">Danh bạ hiện chưa có thầy/cô nào. Bạn có thể thêm nhanh ngay bên dưới!</p>`;
+
+      const quickAddHtml = `
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-700 space-y-2.5 text-xs">
+          <p class="font-bold text-[#0B3C6F] dark:text-blue-400">＋ Tạo nhanh &amp; tự gắn vào ${escapeHtml(c.code)}:</p>
+          <div class="grid grid-cols-3 gap-2">
+            <select id="qt-degree" class="px-2.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <option value="Thầy">Thầy</option>
+              <option value="Cô">Cô</option>
+              <option value="ThS.">ThS.</option>
+              <option value="TS.">TS.</option>
+              <option value="PGS.TS.">PGS.TS.</option>
+              <option value="GS.TS.">GS.TS.</option>
+            </select>
+            <input id="qt-name" placeholder="Họ và tên giảng viên *" class="col-span-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="qt-dept" placeholder="Khoa / Bộ môn (VD: Khoa Kinh tế)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+            <input id="qt-email" placeholder="Email liên hệ" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <button onclick="quickAddAndAssignTeacher('${c.id}')" class="w-full py-2 rounded-xl font-bold bg-[#1D6FD6] hover:bg-[#0B3C6F] text-white transition">Lưu &amp; Gắn vào môn này</button>
+        </div>`;
+
+      openModal(`Thầy/Cô môn ${c.code}`, listHtml + quickAddHtml, `<button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Đóng</button>`);
+    }
+
+    function assignTeacherToCourse(courseId, teacherId) {
+      const c = state.courses.find(x => x.id === courseId);
+      if (!c) return;
+      c.teacherId = teacherId;
+      saveState(teacherId ? `Đã gắn giảng viên cho ${c.code}` : `Đã gỡ giảng viên khỏi ${c.code}`);
+      closeModal();
+      renderAll();
+    }
+
+    function quickAddAndAssignTeacher(courseId) {
+      const name = document.getElementById('qt-name').value.trim();
+      if (!name) { showToast('Vui lòng nhập họ tên thầy/cô', 'error'); return; }
+      const newTeacher = {
+        id: 't_' + Date.now(),
+        degree: document.getElementById('qt-degree').value,
+        name,
+        dept: document.getElementById('qt-dept').value.trim() || 'Khoa Kinh tế',
+        email: document.getElementById('qt-email').value.trim(),
+        phone: '',
+        office: '',
+        rating: 5,
+        styleNote: '',
+      };
+      state.teachers.push(newTeacher);
+      const c = state.courses.find(x => x.id === courseId);
+      if (c) c.teacherId = newTeacher.id;
+      saveState(`Đã thêm & gắn ${newTeacher.degree} ${newTeacher.name}`);
+      closeModal();
+      renderAll();
+    }
+
+    // ==================== RENDER DANH BẠ THẦY CÔ ====================
+    function renderTeachers() {
+      const q = (document.getElementById('teacher-search').value || '').trim().toLowerCase();
+      document.getElementById('dir-total-teachers').textContent = state.teachers.length;
+      document.getElementById('dir-linked-courses').textContent = state.courses.filter(c => c.teacherId && state.teachers.some(t => t.id === c.teacherId)).length;
+
+      // Khoa nổi bật
+      const deptCount = {};
+      state.teachers.forEach(t => { if (t.dept) deptCount[t.dept] = (deptCount[t.dept] || 0) + 1; });
+      const topDept = Object.entries(deptCount).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('dir-top-dept').textContent = topDept ? topDept[0] : 'Chưa có';
+
+      const grid = document.getElementById('teachers-grid');
+      if (state.teachers.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 bg-white dark:bg-slate-800 rounded-2xl p-10 text-center border-2 border-dashed border-slate-200 dark:border-slate-700">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-3xl mb-3">👩‍🏫</div>
+            <h3 class="font-bold text-base text-[#0B3C6F] dark:text-white">Danh bạ thầy/cô đang trống</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1.5">Hãy thêm thông tin giảng viên (tên, email, văn phòng, phong cách dạy, mẹo ôn thi) hoặc bấm <strong>"+ Thêm thầy/cô"</strong> trực tiếp ngay trên từng môn học trong tab Lộ trình.</p>
+            <button onclick="openTeacherModal()" class="mt-4 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#1D6FD6] hover:bg-[#0B3C6F] text-white shadow-sm transition">＋ Thêm thầy/cô đầu tiên</button>
+          </div>`;
+        return;
+      }
+
+      const filtered = state.teachers.filter(t => {
+        if (!q) return true;
+        const taught = state.courses.filter(c => c.teacherId === t.id).map(c => `${c.code} ${c.name}`).join(' ');
+        return `${t.degree} ${t.name} ${t.dept} ${t.email} ${t.phone} ${t.styleNote} ${taught}`.toLowerCase().includes(q);
+      });
+
+      grid.innerHTML = filtered.length === 0
+        ? `<div class="md:col-span-2 text-center py-8 text-xs text-slate-400">Không tìm thấy giảng viên phù hợp.</div>`
+        : filtered.map(t => {
+          const taughtCourses = state.courses.filter(c => c.teacherId === t.id);
+          return `
+            <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm card-shadow flex flex-col gap-3">
+              <div class="flex items-start gap-3">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-extrabold text-sm shrink-0 shadow-sm" style="background:${getAvatarColor(t.name)}">${getInitials(t.name)}</div>
+                <div class="min-w-0 flex-1">
+                  <h4 class="font-bold text-sm text-[#0B3C6F] dark:text-white truncate">${escapeHtml((t.degree ? t.degree + ' ' : '') + t.name)}</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(t.dept || 'Chưa cập nhật khoa')}</p>
+                  <div class="flex items-center gap-0.5 mt-1">
+                    ${[1,2,3,4,5].map(star => `<button onclick="setTeacherRating('${t.id}', ${star})" class="text-sm ${star <= (t.rating || 5) ? 'text-amber-400' : 'text-slate-300 dark:text-slate-600'}">★</button>`).join('')}
+                  </div>
+                </div>
+                <div class="flex gap-1 no-print">
+                  <button onclick="openTeacherModal('${t.id}')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-xs">✏️</button>
+                  <button onclick="confirmDeleteTeacher('${t.id}')" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-900/30 text-xs text-rose-500">🗑️</button>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/50 rounded-xl p-3">
+                ${t.email ? `<div class="flex items-center justify-between gap-2"><span class="truncate">✉️ ${escapeHtml(t.email)}</span><button onclick="copyText('${escapeHtml(t.email)}', 'Đã sao chép email')" class="text-[10px] font-semibold text-[#1D6FD6] shrink-0">Copy</button></div>` : ''}
+                ${t.phone ? `<div class="flex items-center justify-between gap-2"><span>📞 ${escapeHtml(t.phone)}</span><button onclick="copyText('${escapeHtml(t.phone)}', 'Đã sao chép SĐT')" class="text-[10px] font-semibold text-[#1D6FD6] shrink-0">Copy</button></div>` : ''}
+                ${t.office ? `<div>🏫 ${escapeHtml(t.office)}</div>` : ''}
+                ${!t.email && !t.phone && !t.office ? `<div class="text-slate-400 italic">Chưa thêm thông tin liên hệ</div>` : ''}
+              </div>
+
+              ${t.styleNote ? `<p class="text-xs italic text-slate-600 dark:text-slate-300">💬 "${escapeHtml(t.styleNote)}"</p>` : ''}
+
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-700">
+                <p class="text-[11px] font-bold text-slate-500 mb-1.5">Môn đang dạy (${taughtCourses.length}):</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${taughtCourses.map(c => `<button onclick="switchTab('roadmap', '${c.semester}')" class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-blue-50 dark:bg-blue-900/30 text-[#0B3C6F] dark:text-blue-300 hover:bg-blue-100 transition">${escapeHtml(c.code)} • ${escapeHtml(c.name)}</button>`).join('')}
+                  <button onclick="openLinkCourseToTeacherModal('${t.id}')" class="px-2 py-1 rounded-lg text-[10px] font-semibold border border-dashed border-slate-300 dark:border-slate-600 text-slate-500 hover:border-blue-400 hover:text-[#1D6FD6] no-print">＋ Gắn môn học</button>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+    }
+
+    function setTeacherRating(id, rating) {
+      const t = state.teachers.find(x => x.id === id);
+      if (!t) return;
+      t.rating = rating;
+      saveState();
+      renderTeachers();
+    }
+
+    function openTeacherModal(teacherId = null) {
+      const isEdit = Boolean(teacherId);
+      const t = isEdit ? state.teachers.find(x => x.id === teacherId) : {
+        degree: 'Thầy', name: '', dept: 'Khoa Kinh tế', email: '', phone: '', office: '', rating: 5, styleNote: ''
+      };
+      const body = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Học hàm / Học vị</label>
+            <select id="mt-degree" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              ${['Thầy', 'Cô', 'ThS.', 'TS.', 'PGS.TS.', 'GS.TS.'].map(d => `<option value="${d}" ${t.degree === d ? 'selected' : ''}>${d}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Họ và tên *</label>
+            <input id="mt-name" value="${escapeHtml(t.name)}" placeholder="VD: Nguyễn Văn A" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Khoa / Bộ môn</label>
+            <input id="mt-dept" value="${escapeHtml(t.dept || '')}" placeholder="VD: Khoa Kinh tế – Bộ môn Kế toán" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Email</label>
+            <input id="mt-email" value="${escapeHtml(t.email || '')}" placeholder="ten@hcmute.edu.vn" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="font-semibold text-slate-600 dark:text-slate-300">SĐT / Zalo</label>
+            <input id="mt-phone" value="${escapeHtml(t.phone || '')}" placeholder="09xx xxx xxx" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Văn phòng / Giờ tiếp SV</label>
+            <input id="mt-office" value="${escapeHtml(t.office || '')}" placeholder="VD: Phòng A1-204 • Thứ 4 (9h-11h)" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="font-semibold text-slate-600 dark:text-slate-300">Phong cách dạy / Cách tính điểm / Mẹo ôn thi</label>
+            <textarea id="mt-style" rows="3" placeholder="VD: Dạy dễ hiểu, chấm điểm quá trình kỹ..." class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">${escapeHtml(t.styleNote || '')}</textarea>
+          </div>
+        </div>`;
+
+      openModal(
+        isEdit ? 'Sửa thông tin thầy/cô' : 'Thêm thầy/cô mới',
+        body,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Hủy</button>
+         <button onclick="saveTeacher('${teacherId || ''}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1D6FD6] text-white">Lưu giảng viên</button>`
+      );
+    }
+
+    function saveTeacher(teacherId) {
+      const name = document.getElementById('mt-name').value.trim();
+      if (!name) { showToast('Vui lòng nhập họ tên thầy/cô', 'error'); return; }
+      const data = {
+        degree: document.getElementById('mt-degree').value,
+        name,
+        dept: document.getElementById('mt-dept').value.trim(),
+        email: document.getElementById('mt-email').value.trim(),
+        phone: document.getElementById('mt-phone').value.trim(),
+        office: document.getElementById('mt-office').value.trim(),
+        styleNote: document.getElementById('mt-style').value.trim(),
+      };
+      if (teacherId) {
+        const idx = state.teachers.findIndex(x => x.id === teacherId);
+        if (idx !== -1) state.teachers[idx] = { ...state.teachers[idx], ...data };
+        saveState('Đã cập nhật thông tin giảng viên');
+      } else {
+        state.teachers.push({ id: 't_' + Date.now(), rating: 5, ...data });
+        saveState('Đã thêm giảng viên mới vào danh bạ');
+      }
+      closeModal();
+      renderAll();
+    }
+
+    function confirmDeleteTeacher(id) {
+      const t = state.teachers.find(x => x.id === id);
+      if (!t) return;
+      openModal(
+        'Xác nhận xóa giảng viên',
+        `<p class="text-xs text-slate-600 dark:text-slate-300">Xóa <strong>${escapeHtml((t.degree ? t.degree + ' ' : '') + t.name)}</strong> khỏi danh bạ? Các môn đang gắn giảng viên này sẽ tự động chuyển về trạng thái <em>"+ Thêm thầy/cô"</em>.</p>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Hủy</button>
+         <button onclick="deleteTeacher('${id}')" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white">Xóa ngay</button>`
+      );
+    }
+
+    function deleteTeacher(id) {
+      state.teachers = state.teachers.filter(x => x.id !== id);
+      state.courses.forEach(c => { if (c.teacherId === id) c.teacherId = ''; });
+      saveState('Đã xóa giảng viên & gỡ liên kết môn học');
+      closeModal();
+      renderAll();
+    }
+
+    function openLinkCourseToTeacherModal(teacherId) {
+      const t = state.teachers.find(x => x.id === teacherId);
+      if (!t) return;
+      const available = state.courses.filter(c => c.teacherId !== teacherId);
+      const html = available.map(c => `
+        <button onclick="assignTeacherToCourse('${c.id}', '${teacherId}')" class="w-full text-left px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-400 text-xs flex justify-between items-center">
+          <span class="truncate"><strong class="font-mono">${escapeHtml(c.code)}</strong> – ${escapeHtml(c.name)}</span>
+          <span class="text-[10px] text-slate-400 shrink-0 ml-2">${c.semester}</span>
+        </button>`).join('');
+      openModal(`Gắn môn học cho ${t.name}`, `<div class="space-y-1.5 max-h-80 overflow-y-auto">${html}</div>`, `<button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Đóng</button>`);
+    }
+
+    // ==================== HỒ SƠ SINH VIÊN ====================
+    function openProfileModal() {
+      const p = state.profile;
+      const body = `
+        <div class="space-y-3 text-xs">
+          <div><label class="font-semibold">Họ và tên</label><input id="pf-name" value="${escapeHtml(p.name)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" /></div>
+          <div><label class="font-semibold">Trường &amp; Khoa</label><input id="pf-school" value="${escapeHtml(p.school)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" /></div>
+          <div><label class="font-semibold">Khóa &amp; Lộ trình</label><input id="pf-cohort" value="${escapeHtml(p.cohort)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" /></div>
+          <div><label class="font-semibold">Ngoại ngữ đầu ra</label><input id="pf-english" value="${escapeHtml(p.english)}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" /></div>
+          <div><label class="font-semibold">Mục tiêu GPA (Thang 4.0)</label><input id="pf-gpa" type="number" step="0.05" min="2" max="4" value="${p.targetGpa}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" /></div>
+        </div>`;
+      openModal('Chỉnh sửa thông tin sinh viên', body, `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Hủy</button>
+        <button onclick="saveProfile()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1D6FD6] text-white">Lưu thông tin</button>`);
+    }
+    function saveProfile() {
+      state.profile.name = document.getElementById('pf-name').value.trim() || state.profile.name;
+      state.profile.school = document.getElementById('pf-school').value.trim() || state.profile.school;
+      state.profile.cohort = document.getElementById('pf-cohort').value.trim() || state.profile.cohort;
+      state.profile.english = document.getElementById('pf-english').value.trim() || state.profile.english;
+      state.profile.targetGpa = Number(document.getElementById('pf-gpa').value || 3.2);
+      saveState('Đã lưu thông tin sinh viên');
+      closeModal();
+      renderAll();
+    }
+
+    // ==================== CHECKLIST THẠC SĨ ====================
+    function renderMasterChecklist() {
+      document.getElementById('master-checklist').innerHTML = state.masterChecklist.map(it => `
+        <div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
+          <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleMasterTask('${it.id}', this.checked)" class="rounded text-emerald-600 w-4 h-4 shrink-0" />
+          <span class="flex-1 text-xs ${it.done ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-200'}">${escapeHtml(it.text)}</span>
+          <button onclick="deleteMasterTask('${it.id}')" class="text-xs text-rose-500 hover:bg-rose-50 px-2 py-1 rounded no-print">✕</button>
+        </div>`).join('');
+    }
+    function addMasterTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-master-task');
+      const val = input.value.trim();
+      if (!val) return;
+      state.masterChecklist.push({ id: 'm_' + Date.now(), text: val, done: false });
+      input.value = '';
+      saveState('Đã thêm đầu việc');
+      renderMasterChecklist();
+    }
+    function toggleMasterTask(id, done) {
+      const it = state.masterChecklist.find(x => x.id === id);
+      if (it) it.done = done;
+      saveState();
+      renderMasterChecklist();
+    }
+    function deleteMasterTask(id) {
+      state.masterChecklist = state.masterChecklist.filter(x => x.id !== id);
+      saveState('Đã xóa đầu việc');
+      renderMasterChecklist();
+    }
+
+    // ==================== GHI CHÚ TỰ DO ====================
+    function renderFreeNotes() {
+      const el = document.getElementById('free-notes-list');
+      if (!state.freeNotes.length) {
+        el.innerHTML = `<p class="text-xs text-slate-400 italic">Chưa có ghi chú nào.</p>`;
+        return;
+      }
+      el.innerHTML = state.freeNotes.map(n => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-xs text-[#0B3C6F] dark:text-blue-400">${escapeHtml(n.title)}</h4>
+              <p class="text-[10px] text-slate-400">${escapeHtml(n.date || '')}</p>
+            </div>
+            <button onclick="deleteFreeNote('${n.id}')" class="text-xs text-rose-500 no-print">✕</button>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 whitespace-pre-line">${escapeHtml(n.content)}</p>
+        </div>`).join('');
+    }
+    function openNoteModal() {
+      openModal('Thêm ghi chú mới', `
+        <div class="space-y-3 text-xs">
+          <input id="fn-title" placeholder="Tiêu đề ghi chú..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+          <textarea id="fn-content" rows="4" placeholder="Nội dung chi tiết..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700"></textarea>
+        </div>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Hủy</button>
+         <button onclick="saveFreeNote()" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#1D6FD6] text-white">Lưu</button>`);
+    }
+    function saveFreeNote() {
+      const title = document.getElementById('fn-title').value.trim();
+      const content = document.getElementById('fn-content').value.trim();
+      if (!title || !content) { showToast('Vui lòng nhập tiêu đề và nội dung', 'error'); return; }
+      const today = new Date().toISOString().split('T')[0];
+      state.freeNotes.unshift({ id: 'n_' + Date.now(), title, date: today, content });
+      saveState('Đã lưu ghi chú');
+      closeModal();
+      renderFreeNotes();
+    }
+    function deleteFreeNote(id) {
+      state.freeNotes = state.freeNotes.filter(x => x.id !== id);
+      saveState('Đã xóa ghi chú');
+      renderFreeNotes();
+    }
+
+    // ==================== EXPORT / IMPORT / RESET ====================
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `so-tay-ke-toan-k26-hcmute-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống bản sao lưu JSON', 'success');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.courses || !Array.isArray(parsed.courses)) throw new Error('Sai định dạng');
+          state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+          saveState('Đã khôi phục dữ liệu từ file JSON');
+          applyTheme();
+          renderAll();
+        } catch (err) {
+          showToast('File JSON không hợp lệ!', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function exportCSV() {
+      const headers = ['Học kỳ', 'Mã HP', 'Tên học phần', 'Số TC', 'Tính 132 TC', 'Đợt', 'Khối kiến thức', 'Tiên quyết', 'Trạng thái', 'Điểm 10', 'Thầy/Cô', 'Lịch học', 'Phòng học', 'Ghi chú'];
+      const rows = state.courses.map(c => {
+        const t = state.teachers.find(x => x.id === c.teacherId);
+        return [
+          c.semester, c.code, c.name, c.credits, c.countIn132 ? 'Có' : 'Không',
+          c.batch, c.category, c.prereq || '', STATUS_META[c.status]?.label || c.status,
+          c.score10 ?? '', t ? `${t.degree ? t.degree + ' ' : ''}${t.name}` : '',
+          c.schedule || '', c.room || '', c.note || ''
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+      });
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lo-trinh-ke-toan-k26-hcmute.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file Excel (CSV UTF-8)', 'success');
+    }
+
+    function confirmResetData() {
+      openModal(
+        'Khôi phục dữ liệu mặc định',
+        `<p class="text-xs text-slate-600 dark:text-slate-300">Thao tác này sẽ đưa toàn bộ lộ trình 4 năm, điểm số, danh bạ thầy/cô và ghi chú về trạng thái gốc ban đầu. Bạn nên <strong>Sao lưu JSON</strong> trước khi thực hiện.</p>`,
+        `<button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700">Hủy</button>
+         <button onclick="resetData()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white">Khôi phục gốc</button>`
+      );
+    }
+    function resetData() {
+      state = structuredClone(DEFAULT_STATE);
+      saveState('Đã khôi phục về lộ trình 4 năm mặc định');
+      applyTheme();
+      closeModal();
+      switchTab('dashboard');
+    }
+
+    // Khởi chạy ứng dụng
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      switchTab(state.activeTab || 'dashboard');
+    });
+  </script>
+</body>
+</html>
